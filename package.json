@@ -1,0 +1,11 @@
+{
+  "name": "bharat-mobile-invitation",
+  "version": "4.0.1",
+  "private": true,
+  "description": "Local cinematic Annual Day invitation prototype",
+  "scripts": {
+    "start": "python3 -m http.server 4174 --bind 127.0.0.1 --directory dist",
+    "check": "node --check dist/story.js && node --check dist/stagecraft.js && node --check dist/scene-camera.js && node --check dist/cinema.js && node --check dist/timeline.js && node --test tests/*.test.cjs && python3 check.py",
+    "build": "python3 make-standalone.py"
+  }
+}
