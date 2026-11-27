@@ -1,0 +1,5 @@
+GSAP 3.15.1 — copyright 2026 GreenSock. All rights reserved.
+Original library notice retained in gsap.min.js.
+Source: official npm package gsap@3.15.1, https://registry.npmjs.org/gsap/-/gsap-3.15.1.tgz
+Licence: https://gsap.com/standard-license/
+Documentation: https://gsap.com/docs/v3/GSAP/Timeline/

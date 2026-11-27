@@ -1,0 +1,59 @@
+/* Engraved environments: original vector marks, no continuous rendering loop. */
+.scenic-object{position:absolute;inset:0;pointer-events:none;z-index:1;color:var(--saffron);contain:layout paint}
+.scenic-object svg{width:100%;height:100%;display:block;overflow:visible}
+.heritage-sky{inset:-16% -60% -6% -20%;opacity:.24;transform-origin:56% 50%;color:var(--saffron)}
+.solar-lines{stroke:currentColor;stroke-width:.7}
+.engraved-clouds{inset:24% -12% -15%;z-index:2;color:var(--ink);opacity:.94}
+.engraved-clouds svg{height:100%;width:100%;overflow:visible}
+.migratory-flight{inset:12% -10% 25% 28%;z-index:2;color:var(--paper);opacity:.58}
+.migratory-flight svg{stroke-width:2}
+.mobile-edition .hero-birds{display:none}
+.opening-chronology{position:absolute;left:var(--gutter);right:var(--gutter);bottom:calc(var(--chrome) + 40px);z-index:5;display:flex;gap:16px;align-items:center;color:var(--patina);font:12px/1.4 var(--sans)}
+.opening-chronology i{height:1px;background:#9db6b64d;flex:1;max-width:220px;position:relative}
+.opening-chronology b{display:block;position:absolute;inset:0;background:var(--saffron);transform:scaleX(.08);transform-origin:left}
+.mobile-edition .hero-caption{bottom:calc(var(--chrome) + 78px)}
+.hero-copy h1{overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.title-ink{display:block;transform-origin:0 100%}
+body.enhanced:not(:has(.scenery-still)) .title-ink{animation:print-arrival 1.55s cubic-bezier(.16,1,.3,1) both}
+body.enhanced:not(:has(.scenery-still)) .hero-copy>.opening-note{animation:quiet-arrival 1.1s ease-out both}
+body.enhanced:not(:has(.scenery-still)) .hero-subtitle,body.enhanced:not(:has(.scenery-still)) .hero-action{animation:quiet-arrival 1.5s .2s ease-out both}
+@keyframes print-arrival{from{transform:translate3d(0,105%,0) rotate(3deg);opacity:.1}to{transform:translate3d(0,0,0) rotate(0);opacity:1}}
+@keyframes quiet-arrival{from{opacity:.1;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cotton-filament{inset:14% -17% -12% 3%;opacity:.22;color:var(--saffron)}
+.salt-tides{inset:23% -20% -5%;opacity:.34;color:var(--carmine)}
+.press-impression{inset:9% 3% 8%;opacity:.18;color:var(--paper);z-index:1}
+.midnight-seam{inset:0;z-index:4;opacity:0;color:var(--saffron)}
+.dawn-seam-line{stroke-dasharray:1;stroke-dashoffset:1}
+.celestial-drawing{inset:0 -8%;opacity:.38;color:var(--patina)}
+.trajectory{stroke-dasharray:1;stroke-dashoffset:1}
+.scene.is-near .scenic-object{will-change:transform}
+.scene:not(.is-near) .scenic-object{will-change:auto}
+/* A torn print edge, authored for this story. It takes no space in the timeline. */
+.voices::before,.republic::before,.resolve::before,.invitation::before{content:'';position:absolute;top:-28px;left:0;right:0;height:31px;z-index:8;background:var(--paper);pointer-events:none;clip-path:polygon(0 43%,2% 51%,3% 39%,5% 47%,7% 32%,9% 41%,11% 22%,13% 29%,15% 15%,17% 22%,19% 9%,21% 22%,24% 15%,26% 30%,28% 24%,30% 41%,32% 35%,34% 53%,36% 46%,39% 65%,41% 54%,44% 67%,46% 51%,49% 58%,51% 39%,53% 47%,56% 29%,58% 38%,60% 18%,63% 29%,65% 21%,68% 37%,70% 28%,72% 42%,75% 36%,78% 53%,80% 45%,82% 64%,84% 54%,87% 65%,90% 52%,92% 60%,94% 39%,97% 47%,100% 32%,100% 100%,0 100%)}
+.resolve::before{background:var(--paper)}
+.invitation::before{background:var(--ink)}
+/* Light printed chapter gives way to a dark ink broadside. */
+.resolve .scene-stage{background:var(--carmine)}
+.memory-frame{clip-path:polygon(0 .7%,11% .2%,22% .6%,34% 0,45% .5%,57% .1%,68% .7%,80% .2%,91% .6%,100% .1%,100% 100%,0 100%)}
+.reduced-motion .scenic-object,.scenery-still .scenic-object{display:none!important}
+.reduced-motion .title-ink,.reduced-motion .hero-copy>*{animation:none!important}
+.reduced-motion .opening-chronology{display:none}
+.reduced-motion .memory-frame{clip-path:none}
+@media(prefers-reduced-motion:reduce){.title-ink,.hero-copy>*{animation:none!important}.scenic-object{display:none!important}}
+@media(min-width:701px){
+ .heritage-sky{inset:-27% -10% -17% 12%;opacity:.25}
+ .engraved-clouds{inset:5% -8% -34% 10%}
+ .migratory-flight{inset:-12% 3% 28% 48%}
+ .opening-chronology{right:auto;width:340px;bottom:calc(var(--chrome) + 36px)}
+ .mobile-edition .hero-caption{bottom:calc(var(--chrome) + 74px)}
+ .press-impression{inset:7% 3% 8% 22%}
+ .celestial-drawing{inset:-10% -3% 0 20%}
+}
+@media(max-height:700px){.mobile-edition .hero-copy{top:22%}.mobile-edition .hero-action{margin-top:22px}.opening-chronology{bottom:calc(var(--chrome) + 21px)}.mobile-edition .hero-caption{bottom:calc(var(--chrome) + 50px)}}
+/* Keep both entry actions on one line on a 320px phone. */
+@media(max-width:360px){
+ .mobile-edition .hero-action{flex-wrap:nowrap;gap:12px}
+ .mobile-edition .enter-link{font-size:11px;gap:8px;white-space:nowrap}
+ .mobile-edition .watch-story{font-size:11px;padding:9px 8px;white-space:nowrap}
+ .mobile-edition .watch-story>span{display:none}
+}

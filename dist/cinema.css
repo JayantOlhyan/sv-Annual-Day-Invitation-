@@ -1,0 +1,62 @@
+@font-face{font-family:'Archivo Black';src:url('assets/archivo.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Caveat';src:url('assets/caveat.woff') format('woff');font-weight:400;font-display:swap}
+:root{--hand:'Caveat',var(--serif);--protest:'Archivo Black',var(--sans);--ashes:#292b30}
+.memory-sequence{position:absolute;inset:0;z-index:3;pointer-events:none;isolation:isolate}
+.memory-frame{position:absolute;inset:0;margin:0;opacity:0;overflow:hidden;background:var(--ink);color:var(--paper);transform:none}
+.memory-frame>picture{position:absolute;inset:-2%;display:block}
+.memory-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+.memory-frame .frame-veil{position:absolute;inset:0;background:linear-gradient(180deg,#101f2960,transparent 46%,#101f29a6 100%),linear-gradient(90deg,#101f2966,transparent 75%)}
+.memory-frame figcaption{position:absolute;left:var(--gutter);right:var(--gutter);bottom:calc(var(--chrome) + 24px);font:400 clamp(25px,6.7vw,34px)/1.12 var(--hand);max-width:560px;z-index:2;text-wrap:pretty}
+.memory-frame figcaption>span{display:block;font:12px/1.5 var(--sans);color:var(--saffron);margin-bottom:9px}
+.scene.is-near .memory-frame{will-change:transform,opacity}
+.scene:not(.is-near) .memory-frame{will-change:auto}
+.dawn .memory-sequence{z-index:3}
+.dawn .memory-frame[data-asset="partition-station"] .frame-veil{background:linear-gradient(180deg,#292b3044,transparent 45%,#101f29cc)}
+.spark .memory-frame .frame-veil,.voices .memory-frame .frame-veil{background:linear-gradient(180deg,#101f29b8,#101f2980 42%,transparent 68%,#101f29b8)}
+.mobile-edition .broadside h2{font-family:var(--protest);font-size:clamp(44px,14.4vw,76px);line-height:1.02;letter-spacing:-.045em}
+.mobile-edition .broadside h2>span:nth-child(2){font-family:var(--serif);font-style:italic;font-size:1.28em;line-height:1.1;margin-left:13%}
+.ink-annotation,.object-caption,.voices-note,.future-final em{font-family:var(--hand)!important;font-style:normal!important;letter-spacing:0}
+.ink-annotation{font-size:29px}.object-caption,.voices-note{font-size:25px}
+.curtain-finale{position:relative;height:90svh;min-height:540px;margin:-120px -24px 72px;overflow:hidden;background:var(--ink);color:var(--paper);isolation:isolate}
+.curtain-finale picture{position:absolute;inset:0;display:block}
+.curtain-finale img{width:100%;height:100%;display:block;object-fit:cover;object-position:center bottom}
+.curtain-finale::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#101f29bb,transparent 40%,#101f29c9)}
+.curtain-finale figcaption{position:absolute;inset:auto 24px 40px;z-index:2;font:34px/1.1 var(--hand)}
+.mobile-edition .invitation{overflow:hidden}
+.score-description{color:var(--patina);font-size:12px;line-height:1.6;margin-top:12px}
+.music-loading{opacity:.7}
+.reduced-motion .memory-sequence{position:relative;inset:auto;height:auto}
+.reduced-motion .memory-frame{position:relative;inset:auto;height:78svh;min-height:560px;opacity:1!important;transform:none!important;will-change:auto!important}
+.reduced-motion .memory-frame>picture{transform:none!important}
+.reduced-motion .memory-frame figcaption{bottom:35px}
+.reduced-motion .curtain-finale{transform:none!important}
+body:not(.enhanced) .memory-sequence{display:none}
+@media(min-width:701px){
+ .memory-frame>picture{inset:-2% -2% -2% 30%}
+ .memory-frame img{object-fit:contain;object-position:right bottom}
+ .memory-frame .frame-veil{background:linear-gradient(90deg,#101f29 0%,#101f29d9 25%,#101f2977 48%,transparent 80%)}
+ .spark .memory-frame .frame-veil,.voices .memory-frame .frame-veil{background:linear-gradient(90deg,#101f29 0%,#101f29d9 25%,#101f2977 48%,transparent 80%)}
+ .memory-frame figcaption{font-size:38px;bottom:calc(var(--chrome) + 30px)}
+ .mobile-edition .broadside h2{font-size:clamp(70px,9.4vw,142px);gap:28px}
+ .curtain-finale{margin:-150px -24px 100px;height:100svh}
+ .curtain-finale img{object-fit:contain;object-position:center bottom}
+ .curtain-finale figcaption{font-size:48px;bottom:55px}
+ .curtain-finale::after{background:linear-gradient(180deg,#101f2960,transparent 40%,#101f29a6)}
+ .reduced-motion .memory-frame>picture{inset:0 0 0 30%}
+}
+@media(max-width:360px){.memory-frame figcaption{font-size:25px}.mobile-edition .broadside h2{font-size:46px}.mobile-edition .broadside h2>span:nth-child(2){font-size:1.28em}}
+@media(max-width:700px){.mobile-edition .spark-narrative{top:18%}.mobile-edition .spark-narrative p:not(.location-note){font-size:23px;line-height:1.35}.spark .memory-frame .frame-veil{background:linear-gradient(180deg,#101f29c9,#101f29a6 43%,transparent 72%,#101f29b8)}}
+/* Separate native-scroll and GSAP alpha channels so completed tweens cannot be overwritten. */
+.republic .visual-copy,.republic-document,.dawn-prompt{opacity:calc(var(--base-alpha,1) * var(--cinema-alpha,1))}
+.republic-document{--base-alpha:0}
+/* A late download keeps the preceding image visible instead of revealing an empty panel. */
+.memory-frame{visibility:hidden}.memory-frame.is-ready{visibility:visible}
+
+/* Editorial beats: native reveal and picture handoff have separate alpha channels. */
+.chapter-intro,.spark-narrative,.dawn-copy{opacity:calc(var(--base-alpha,1) * var(--cinema-alpha,1))}
+.spark-narrative,.dawn-copy{--base-alpha:0}
+.memory-frame{transform-origin:50% 65%}
+.reduced-motion .memory-frame figcaption{opacity:1!important;transform:none!important}
+.reduced-motion .chapter-intro,.reduced-motion .spark-narrative,.reduced-motion .dawn-copy,.reduced-motion .voices-copy,.reduced-motion .threads .visual-copy{opacity:1!important;transform:none!important}
+/* Explicit starting values let GSAP reverse custom-property fades back to visible. */
+.chapter-intro,.spark-narrative,.dawn-copy,.republic .visual-copy,.republic-document,.dawn-prompt{--cinema-alpha:1}

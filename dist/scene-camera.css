@@ -1,0 +1,26 @@
+/* The landscape and gateway are independently authored image planes. */
+.depth-composition{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transform:translate3d(var(--gaze-x,0px),var(--gaze-y,0px),0);transition:opacity .65s ease;z-index:0}
+.depth-composition picture{position:absolute;display:block;transform-origin:60% 75%}
+.depth-composition img{width:100%;height:100%;display:block;object-fit:contain;object-position:center bottom}
+.depth-sky{inset:-7%}
+.depth-sky img{object-fit:cover;object-position:55% 75%}
+.depth-gateway{width:200%;height:110%;left:-93%;bottom:-5%}
+.depth-gateway img{object-position:right bottom}
+.depth-ready .depth-composition{opacity:1}
+.depth-ready .hero-art{opacity:0}
+.hero-art{transition:opacity .65s ease}
+.scene.is-near .depth-composition picture{will-change:transform}
+.scene:not(.is-near) .depth-composition picture{will-change:auto}
+.ink-aperture{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.aperture-ready .ink-curtain{display:none}
+.aperture-edge{vector-effect:non-scaling-stroke}
+.aperture-ready .midnight-seam{display:none}
+.reduced-motion .depth-composition,.reduced-motion .depth-composition picture{transform:none!important;transition:none}
+.reduced-motion .hero-art{transition:none}
+.reduced-motion .ink-aperture{display:none}
+@media(min-width:701px){
+ .mobile-edition .hero-copy{top:22%}
+ .depth-gateway{width:100%;height:117%;left:12%;bottom:-7%}
+ .depth-sky img{object-position:50% 78%}
+}
+@media(prefers-reduced-motion:reduce){.depth-composition,.hero-art{transition:none}.depth-composition,.depth-composition picture{transform:none!important}.ink-aperture{display:none}}

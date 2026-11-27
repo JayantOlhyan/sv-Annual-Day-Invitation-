@@ -1,0 +1,374 @@
+/* Bharat: native document scrolling, GSAP artwork choreography and an original synchronized score. */
+(() => {
+  'use strict';
+  const $ = (selector) => document.querySelector(selector);
+  const root = document.documentElement;
+  const scenes = [...document.querySelectorAll('main > section')];
+  const stages = scenes.filter((scene) => scene.querySelector('.scene-stage'));
+  const dialogs = [...document.querySelectorAll('dialog')];
+  const autoButton = $('#autoscroll');
+  const soundButton = $('#sound');
+  const fullscreenButton = $('#fullscreen');
+  const motionInput = $('#reduce-motion');
+  const volumeInput = $('#volume');
+  const score = $('#score');
+  let cinema = null;
+  const mediaMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = mediaMotion.matches;
+  let metrics = [], pending = false, activeId = '', playing = false;
+  let autoFrame = 0, previousTime = 0, autoPosition = 0, hasPlayed = false, filmTime = 0;
+  let timeline = [];
+  let readingPosition = {id:'prologue',fraction:0};
+  const assetURL = (path) => window.BharatAssets?.[path] || path;
+  const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+  const styleNodes = new Map();
+  let audio = null, soundEnabled = false, audioBusy = false, lastDawnProgress = 0;
+  const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+  const ramp = (v, start, end) => clamp((v - start) / (end - start));
+  let noticeTimer;
+  const announce = (text) => {
+    const node = $('#announcement');
+    node.textContent = text;
+    node.classList.toggle('visible-notice', /unavailable|could not|has ended|have reached|Tap Sound|does not support/.test(text));
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => node.classList.remove('visible-notice'), 6000);
+  };
+  const style = (selector, property, value) => {
+    if (!styleNodes.has(selector)) styleNodes.set(selector, $(selector));
+    const node = styleNodes.get(selector); if(node) { if(property.startsWith('--')) node.style.setProperty(property,String(value)); else node.style[property]=value; }
+  };
+
+  function measure() {
+    metrics = scenes.map((scene) => ({ scene, top: scene.offsetTop, height: scene.offsetHeight }));
+    timeline = BharatTimeline.create(metrics.map(({scene,top}) => ({id:scene.id,top,duration:scene.dataset.duration})), document.documentElement.scrollHeight, innerHeight);
+    root.dataset.filmDuration = timeline.at(-1).to;
+    schedule();
+  }
+
+  function render() {
+    pending = false;
+    const y = window.scrollY, height = innerHeight;
+    const total = Math.max(1, document.documentElement.scrollHeight - height);
+    $('#progress').style.transform = `scaleX(${clamp(y / total)})`;
+    if (timeline.length) $('.elapsed-time').textContent = `${clock(y >= total - 1 ? timeline.at(-1).to : BharatTimeline.timeAt(timeline,y))} / ${clock(timeline.at(-1).to)}`;
+    let current = metrics[0];
+    for (const item of metrics) if (y + height * .32 >= item.top) current = item;
+    if (current && current.scene.id !== activeId) {
+      activeId = current.scene.id;
+      $('.current-year').textContent = current.scene.dataset.year;
+      document.querySelectorAll('.chapter-list a').forEach((link) => {
+        if (link.hash === `#${activeId}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      if (soundEnabled && audio && audio.context.state === 'running') setSoundScene(activeId);
+    }
+    let reading = metrics[0];
+    for (const item of metrics) if (y >= item.top) reading = item;
+    if (reading) readingPosition = {id:reading.scene.id,fraction:clamp((y-reading.top)/Math.max(1,reading.height))};
+    if (reduced) return;
+    for (const {scene, top, height: sceneHeight} of metrics) {
+      if (y < top - height || y > top + sceneHeight + height) continue;
+      const p = clamp((y - top) / Math.max(1, sceneHeight - height));
+      if (scene.id === 'invitation') { cinema?.update(scene.id,p); continue; }
+      if (scene.id === 'prologue') {
+        style('.hero-copy', 'transform', `translate3d(0,${p * -32}px,0)`);
+        style('.hero-birds', 'transform', `translate3d(${-p * 70}px,${-p * 30}px,0)`);
+      } else if (scene.id === 'spark') {
+        const reveal = ramp(p, .20, .36);
+        style('.chapter-intro', '--base-alpha', 1 - reveal);
+        style('.chapter-intro', 'transform', `translate3d(0,${reveal * -45}px,0)`);
+        style('.spark-narrative', '--base-alpha', ramp(p, .37, .43));
+        style('.spark-narrative', 'transform', `translate3d(0,${(1 - ramp(p,.37,.43)) * 36}px,0)`);
+      } else if (scene.id === 'threads') {
+        style('.threads-art', 'transform', `translate3d(${p * -12}px,${p * -20}px,0) scale(${1.02+p*.035})`);
+        scene.querySelectorAll('.thread-lines path').forEach((path,index) => path.style.strokeDashoffset = 1-ramp(p,.05+index*.07,.85));
+      } else if (scene.id === 'resolve') {
+        scene.querySelectorAll('.broadside h2>span').forEach((word,index) => {
+          const beat = ramp(p, index*.13, .3+index*.13);
+          word.style.transform = `translate3d(${(1-beat)*(index%2 ? 10 : -10)}px,0,0)`;
+          word.style.opacity = 1;
+        });
+      } else if (scene.id === 'republic') {
+        const documentBeat = ramp(p,.3,.58);
+        style('.republic .visual-copy','--base-alpha',1-documentBeat);
+        style('.republic .visual-copy','transform',`translate3d(0,${documentBeat*-25}px,0)`);
+        style('.republic-document','--base-alpha',ramp(p,.42,.64));
+        style('.republic-document','transform',`translate3d(0,${(1-ramp(p,.42,.64))*35}px,0) rotate(${-3+p*4}deg)`);
+        style('.republic-art','transform',`scale(${1.02+p*.035})`);
+      } else if (scene.id === 'moon') {
+        style('.moon-art','transform',`translate3d(0,${p*-24}px,0) scale(${1.02+p*.04})`);
+        style('.lunar-reticle','opacity',ramp(p,.25,.6)*.7);
+        style('.lunar-reticle','transform',`scale(${1.3-p*.3})`);
+      } else if (scene.id === 'voices') {
+        style('.march-art', 'transform', `translate3d(${p * -4}%,0,0) scale(1.02)`);
+        style('.march-date', 'transform', `translate3d(0,${p * -22}px,0)`);
+      } else if (scene.id === 'dawn') {
+        if (p >= .5 && lastDawnProgress < .5 && soundEnabled && audio?.context.state === 'running') playChime(146.83);
+        lastDawnProgress = p;
+        const opening = ramp(p, .36, .60);
+        const copy = ramp(p, .52, .64);
+        style('.curtain-left', 'transform', `translate3d(${-opening * 108}%,0,0)`);
+        style('.curtain-right', 'transform', `translate3d(${opening * 108}%,0,0)`);
+        style('.dawn-numbers', 'opacity', 1 - ramp(p,.2,.47));
+        style('.dawn-numbers span:first-child', 'transform', `translate3d(${-opening * 60}px,0,0)`);
+        style('.dawn-numbers span:last-child', 'transform', `translate3d(${opening * 60}px,0,0)`);
+        style('.dawn-monochrome', 'opacity', 1-opening);
+        style('.dawn-copy', '--base-alpha', copy);
+        style('.dawn-copy', 'transform', `translate3d(0,${(1 - copy) * 25}px,0)`);
+        style('.dawn-prompt', '--base-alpha', 1 - ramp(p,.2,.5));
+      } else if (scene.id === 'possibility') {
+        style('.future-art', 'transform', `translate3d(0,${p * -18}px,0) scale(${1.03 + p * .025})`);
+      }
+      cinema?.update(scene.id,p);
+    }
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(render); } }
+
+  function setPlaying(value, reason = '') {
+    cancelAnimationFrame(autoFrame);
+    playing = value;
+    if (!playing) { score.pause(); if(audio) audio.master.gain.setTargetAtTime(0,audio.context.currentTime,.08); }
+    else if(soundEnabled) { startMusic().catch(()=>announce('Music could not resume. Tap Music to retry.')); if(audio) audio.master.gain.setTargetAtTime(volume()*.15,audio.context.currentTime,.15); }
+    autoButton.setAttribute('aria-pressed', String(playing));
+    $('#watch-story').setAttribute('aria-pressed',String(playing));
+    $('#watch-story').innerHTML = `${playing ? 'Pause film' : hasPlayed ? 'Resume film' : 'Play with music'} <span>4 min</span>`;
+    autoButton.querySelector('span').textContent = playing ? 'Pause' : hasPlayed ? 'Resume' : 'Auto-scroll';
+    autoButton.querySelector('svg').innerHTML = playing ? '<path d="M7 4v12M13 4v12" fill="none" stroke-width="2"/>' : '<path d="m7 4 9 6-9 6z"/>';
+    if (playing) {
+      hasPlayed = true; previousTime = 0; autoPosition = scrollY; filmTime = BharatTimeline.timeAt(timeline,scrollY);
+      autoFrame = requestAnimationFrame(autoStep);
+      announce('Auto-scroll started. Use Pause or scroll to pause.');
+    } else if (reason) announce(reason);
+  }
+  function autoStep(time) {
+    if (!playing || reduced || document.hidden || dialogs.some((dialog) => dialog.open)) { setPlaying(false); return; }
+    const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
+    previousTime = time;
+    filmTime = Math.min(timeline.at(-1).to, filmTime + elapsed / 1000);
+    if(soundEnabled && !score.paused && score.readyState>1 && Math.abs(score.currentTime-filmTime)>1.2) score.currentTime=filmTime;
+    autoPosition = BharatTimeline.positionAt(timeline, filmTime);
+    window.scrollTo({ top: autoPosition, behavior: 'instant' });
+    const end = document.documentElement.scrollHeight - innerHeight;
+    if (filmTime >= timeline.at(-1).to) { window.scrollTo({top:end,behavior:'instant'}); schedule(); setPlaying(false, 'You have reached the invitation.'); return; }
+    autoFrame = requestAnimationFrame(autoStep);
+  }
+  autoButton.addEventListener('click', () => {
+    if (reduced) return;
+    if (!playing && scrollY >= document.documentElement.scrollHeight - innerHeight - 2) {
+      announce('The story has ended. Return to the beginning to play it again.'); return;
+    }
+    setPlaying(!playing, playing ? 'Auto-scroll paused.' : '');
+  });
+  $('#watch-story').addEventListener('click', () => { if(!playing && !soundEnabled) soundButton.click(); autoButton.click(); });
+  const pauseFromInput = () => { if (playing) setPlaying(false, 'Auto-scroll paused.'); };
+  addEventListener('wheel', pauseFromInput, { passive: true });
+  addEventListener('touchmove', pauseFromInput, { passive: true });
+  $('#story').addEventListener('pointerdown', (event) => { if (!event.target.closest('#watch-story')) pauseFromInput(); }, { passive: true });
+  addEventListener('keydown', (event) => {
+    if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)) pauseFromInput();
+  });
+
+  function applyMotion(value) {
+    const readingScene = activeId ? document.getElementById(activeId) : null;
+    reduced = value;
+    root.classList.toggle('reduced-motion', reduced);
+    motionInput.checked = reduced;
+    autoButton.disabled = reduced;
+    $('#watch-story').disabled = reduced;
+    autoButton.title = reduced ? 'Auto-scroll is disabled while reduced motion is enabled' : 'Play or pause automatic scrolling';
+    if (reduced) setPlaying(false);
+    // Remove inline animation state so switching modes never strands faded text.
+    stages.forEach((scene) => scene.querySelectorAll('[style]').forEach((node) => ['transform','opacity','filter','stroke-dashoffset','--base-alpha','--cinema-alpha'].forEach((property) => node.style.removeProperty(property))));
+    cinema?.setReduced(reduced);
+    measure();
+    if (readingScene) window.scrollTo({ top: readingScene.offsetTop, behavior: 'instant' });
+  }
+  motionInput.addEventListener('change', () => { applyMotion(motionInput.checked); announce(reduced ? 'Reduced motion enabled. All scenes are available as static illustrations.' : 'Scroll motion enabled.'); });
+  mediaMotion.addEventListener('change', (event) => applyMotion(event.matches));
+
+  document.querySelectorAll('[data-open]').forEach((button) => button.addEventListener('click', () => {
+    setPlaying(false);
+    const dialog = document.getElementById(button.dataset.open);
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else { announce('This browser does not support the invitation panel. The invitation is at the end of the story.'); $('#invitation').scrollIntoView(); }
+  }));
+  dialogs.forEach((dialog) => {
+    dialog.querySelectorAll('.close-dialog').forEach((button) => button.addEventListener('click', () => dialog.close()));
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
+  });
+  document.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener('click', (event) => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault(); setPlaying(false);
+    dialogs.forEach((dialog) => { if (dialog.open) dialog.close(); });
+    history.replaceState(null, '', link.hash);
+    target.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+    // Move keyboard focus into the requested scene, preserving the native scroll.
+    target.setAttribute('tabindex','-1'); target.focus({ preventScroll:true });
+  }));
+
+  if (document.fullscreenEnabled && document.documentElement.requestFullscreen) fullscreenButton.hidden = false;
+  fullscreenButton.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch { announce('Fullscreen is unavailable in this browser or view. You can continue reading normally.'); }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const label = document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen';
+    fullscreenButton.setAttribute('aria-label',label); fullscreenButton.title = label; measure();
+  });
+
+  function createAudio() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) throw new Error('Audio is unavailable');
+    const context = new Audio(), master = context.createGain();
+    master.gain.value = 0; master.connect(context.destination);
+    const drones = [110, 164.81, 220].map((frequency, index) => {
+      const oscillator = context.createOscillator(), gain = context.createGain();
+      oscillator.type = 'sine'; oscillator.frequency.value = frequency;
+      gain.gain.value = [ .075, .035, .025 ][index];
+      oscillator.connect(gain).connect(master); oscillator.start();
+      return oscillator;
+    });
+    const length = context.sampleRate * 4, buffer = context.createBuffer(1,length,context.sampleRate);
+    const data = buffer.getChannelData(0); let brown = 0;
+    for (let i = 0; i < length; i++) { brown = (brown + (Math.random() * 2 - 1) * .02) / 1.02; data[i] = brown * 2; }
+    const wind = context.createBufferSource(), filter = context.createBiquadFilter(), windGain = context.createGain();
+    wind.buffer = buffer; wind.loop = true; filter.type = 'lowpass'; filter.frequency.value = 550;
+    windGain.gain.value = .12; wind.connect(filter).connect(windGain).connect(master); wind.start();
+    return { context, master, drones, buffer, filter };
+  }
+  function volume() { return Number(volumeInput.value) / 100; }
+  function setSoundScene(id) {
+    if (!audio) return;
+    const {context, drones, master, buffer, filter} = audio;
+    const time = context.currentTime;
+    const base = {prologue:110,spark:98,threads:123.47,voices:130.81,resolve:98,dawn:146.83,republic:130.81,moon:164.81,possibility:164.81,invitation:130.81}[id] || 110;
+    drones.forEach((oscillator,index) => oscillator.frequency.setTargetAtTime(base * [1,1.5,2][index],time,1.7));
+    filter.frequency.setTargetAtTime(id === 'dawn' ? 1200 : id === 'spark' ? 380 : 650,time,1.2);
+    // Original paper-like noise gesture, softened to avoid a startle on chapter changes.
+    const rustle = context.createBufferSource(), envelope = context.createGain(), band = context.createBiquadFilter();
+    rustle.buffer = buffer; band.type = 'bandpass'; band.frequency.value = id === 'dawn' ? 1600 : 950;
+    envelope.gain.setValueAtTime(0,time); envelope.gain.linearRampToValueAtTime(.1,time+.2); envelope.gain.exponentialRampToValueAtTime(.0001,time+1.4);
+    rustle.connect(band).connect(envelope).connect(master); rustle.start(); rustle.stop(time+1.5);
+    rustle.onended = () => { rustle.disconnect(); band.disconnect(); envelope.disconnect(); };
+    if (id === 'invitation' || (id === 'dawn' && reduced)) playChime(base);
+  }
+  function playChime(base) {
+      if (!audio) return;
+      const {context, master} = audio;
+      const time = context.currentTime;
+      [1,1.5,2].forEach((multiple,index) => {
+        const tone = context.createOscillator(), gain = context.createGain();
+        tone.frequency.value = base * multiple * 2; tone.type = 'sine';
+        gain.gain.setValueAtTime(0,time); gain.gain.linearRampToValueAtTime(.045,time+.2+index*.2); gain.gain.exponentialRampToValueAtTime(.0001,time+3);
+        tone.connect(gain).connect(master); tone.start(); tone.stop(time+3.1);
+        tone.onended = () => { tone.disconnect(); gain.disconnect(); };
+      });
+  }
+  score.addEventListener('timeupdate', () => { score.dataset.position=score.currentTime.toFixed(2); });
+  score.addEventListener('playing', () => { score.dataset.state='playing'; });
+  score.addEventListener('pause', () => { score.dataset.state='paused'; });
+  score.addEventListener('error', () => { score.dataset.state='error';score.dataset.error=String(score.error?.code||'unknown'); });
+  function startMusic() {
+    if (!score.hasAttribute('src')) {
+      score.addEventListener('loadedmetadata', () => {
+        score.dataset.duration=String(score.duration);
+        const position=playing ? filmTime : BharatTimeline.timeAt(timeline,scrollY);
+        if(Math.abs(score.currentTime-position)>.3) score.currentTime=position;
+      }, {once:true});
+      score.src=assetURL(score.dataset.src);score.load();
+    }
+    score.volume=volume();
+    const position=timeline.length ? BharatTimeline.timeAt(timeline,scrollY) : 0;
+    try { if(Math.abs(score.currentTime-position)>.3) score.currentTime=position; } catch {}
+    return score.play();
+  }
+  function soundState() {
+    soundButton.setAttribute('aria-pressed',String(soundEnabled));
+    soundButton.querySelector('span').textContent=soundEnabled ? 'Music on' : 'Music off';
+    soundButton.querySelector('svg').innerHTML=soundEnabled ? '<path d="m9 4-4 4H2v4h3l4 4zM13 7q4 3 0 6M15 4q7 6 0 12"/>' : '<path d="m9 4-4 4H2v4h3l4 4zM13 7l5 6m0-6-5 6"/>';
+  }
+  soundButton.addEventListener('click', async () => {
+    if(audioBusy) return;
+    audioBusy=true; soundButton.classList.add('music-loading');
+    try {
+      if(!audio) audio=createAudio();
+      if(!soundEnabled) {
+        // Both play requests begin in the trusted click, before awaiting either promise.
+        const music=startMusic();
+        await Promise.all([audio.context.resume(),music]);
+        soundEnabled=true;
+        audio.master.gain.setTargetAtTime(volume()*.15,audio.context.currentTime,.15);
+        setSoundScene(activeId);
+      } else {
+        soundEnabled=false;score.pause();audio.master.gain.setTargetAtTime(0,audio.context.currentTime,.08);
+      }
+      soundState();announce(soundEnabled ? 'Original music and effects enabled.' : 'Music muted.');
+    } catch {
+      soundEnabled=false;score.pause();if(audio) audio.master.gain.setTargetAtTime(0,audio.context.currentTime,.08);soundState();
+      announce('Music could not start in this browser. Tap Music to retry.');
+    } finally { audioBusy=false;soundButton.classList.remove('music-loading'); }
+  });
+  volumeInput.addEventListener('input', () => {
+    score.volume=volume();
+    if(audio && soundEnabled) audio.master.gain.setTargetAtTime(volume()*.15,audio.context.currentTime,.1);
+  });
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden) { setPlaying(false); if (audio) await audio.context.suspend().catch(() => {}); }
+    else if (audio && soundEnabled) await audio.context.resume().catch(() => announce('Tap Sound to resume audio.'));
+  });
+  addEventListener('pagehide', () => { setPlaying(false); if (audio) audio.context.suspend().catch(() => {}); });
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', () => {
+    const previous = {...readingPosition};
+    measure();
+    if (playing) window.scrollTo({top:BharatTimeline.positionAt(timeline,filmTime),behavior:'instant'});
+    else {
+      const target = metrics.find(({scene}) => scene.id === previous.id);
+      if (target) window.scrollTo({top:target.top+target.height*previous.fraction,behavior:'instant'});
+    }
+  }, { passive: true });
+  // The colour change uses an opacity crossfade; the grayscale filter itself stays static.
+  const monochrome = $('.dawn-art').cloneNode(true);
+  monochrome.className = 'art dawn-monochrome';
+  monochrome.setAttribute('aria-hidden','true');
+  monochrome.querySelector('img').alt = '';
+  $('.dawn-art').after(monochrome);
+  const loadArtwork = (scene) => {
+    scene.querySelectorAll('[data-srcset]').forEach((source) => { source.srcset = assetURL(source.dataset.srcset); source.removeAttribute('data-srcset'); });
+    scene.querySelectorAll('img[data-src]').forEach((img) => {
+      const frame=img.closest('.memory-frame');
+      const ready=()=>frame?.classList.add('is-ready');
+      img.addEventListener('load',ready,{once:true});
+      img.src = assetURL(img.dataset.src); img.removeAttribute('data-src');
+      if(img.complete && img.naturalWidth) ready();
+      img.addEventListener('error', () => {
+        if (img.dataset.retried) { img.classList.add('asset-error'); return; }
+        img.dataset.retried = 'true';
+        // Recover a missing responsive derivative using the locally bundled master.
+        img.parentElement.querySelectorAll('source').forEach((source) => source.removeAttribute('srcset'));
+        img.src = img.src;
+      }, { once: true });
+    });
+    scene.classList.add('art-loaded');
+  };
+  if ('IntersectionObserver' in window) {
+    const assets = new IntersectionObserver((entries) => entries.forEach(({target,isIntersecting}) => {
+      if (isIntersecting) { loadArtwork(target); assets.unobserve(target); }
+    }), { rootMargin:'120% 0px' });
+    scenes.forEach((scene) => assets.observe(scene));
+    const near = new IntersectionObserver((entries) => entries.forEach(({target,isIntersecting}) => target.classList.toggle('is-near',isIntersecting)), { rootMargin:'50% 0px' });
+    scenes.forEach((scene) => near.observe(scene));
+  } else scenes.forEach(loadArtwork);
+  cinema=window.BharatCinema?.create(scenes) || null;
+  document.body.classList.add('enhanced');
+  applyMotion(reduced);
+  document.fonts.ready.then(measure);
+  addEventListener('load', measure, { once: true });
+})();
