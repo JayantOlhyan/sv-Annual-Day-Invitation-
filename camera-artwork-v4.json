@@ -1,0 +1,32 @@
+{
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "key": "hero-sky-v4",
+      "prompt": "Use case: precise-object-edit. Edit target: supplied original Delhi illustration. Produce a separate BACKGROUND PLATE for a cinematic layered website. Remove the large red sandstone gateway and its entire building on the right, remove all foreground people, foreground flowers and broken masonry. Reconstruct their areas naturally as expansive indigo engraved sky with fine etched clouds and a very distant low historic Delhi city skyline along the bottom 18%, with the small warm sunset near the bottom centre. Preserve the original nineteenth-century intaglio engraving / hand-coloured woodcut style, paper grain, midnight indigo #101f29, muted warm saffron glow, fine hatch marks. Wide landscape composition, no large objects in front, negative space across upper 75% for real HTML typography. No text or watermark, no new monuments or flags. This is an original illustrative scene, not an archival photograph. Fill the whole image; no beige border. Output opaque background.",
+      "referenced_image_paths": [
+        "/Users/jayantolhyan/Documents/ChatGPT/jayant web and ai systems/bharat-mobile/dist/assets/delhi-mobile.webp"
+      ],
+      "transparent_background": false,
+      "outputPath": "/Users/jayantolhyan/.codex/generated_images/01a2183e-d63b-7d11-a195-4d411cc941dc/exec-ceb817c8-8bdf-4f27-9f92-a62dd0af1bb7.png"
+    },
+    {
+      "key": "hero-gateway-v4",
+      "prompt": "Use case: background-extraction. Edit target: supplied original Delhi illustration. Extract ONLY the large red sandstone historic gateway on the right, with its domed chhatris, crenellations, arched entrance and immediate stone base. Remove the entire sky, distant city, foreground people, flowers and scattered masonry. Output the isolated gateway as a beautifully detailed hand-coloured intaglio engraving with a genuinely transparent alpha background. Preserve the source architecture, perspective and rich fine hatching. Standalone complete gateway occupies the right three quarters of a wide landscape composition; leave transparent space on left. Keep stone warm ochre, muted red and ink shadows, lighting from lower-left sunset. No opaque black background, no paper rectangle, no beige border, no added text, no flags, no extra architectural structures. Clean delicate alpha edges suitable for parallax compositing.",
+      "referenced_image_paths": [
+        "/Users/jayantolhyan/Documents/ChatGPT/jayant web and ai systems/bharat-mobile/dist/assets/delhi-mobile.webp"
+      ],
+      "transparent_background": true,
+      "outputPath": "/Users/jayantolhyan/.codex/generated_images/01a2183e-d63b-7d11-a195-4d411cc941dc/exec-f3dd5c3f-e69e-411b-a0a9-4c7c2c15b8dc.png"
+    },
+    {
+      "key": "people-1857-v4",
+      "prompt": "Use case: precise-object-edit / background-extraction. Edit target: supplied original engraved trio of people. Preserve the three anonymous nineteenth-century Indian figures, their poses, full bodies, period clothing and expressive detailed hand-coloured engraving style. Remove all pink, red, yellow and green edge contamination and holes around the silhouettes. Clean the transparent cutout edge including between figures and around the rifle and ground. Refine fine etched details into coherent indigo shadows and muted saffron highlights, retaining the same people and composition. Genuine transparent alpha background; no black or white rectangle, no added words, no extra people, no border. This is an interpretive illustration, not a depiction of named historical people.",
+      "referenced_image_paths": [
+        "/Users/jayantolhyan/Documents/ChatGPT/jayant web and ai systems/bharat-mobile/dist/assets/people-1857-small.webp"
+      ],
+      "transparent_background": true,
+      "outputPath": "/Users/jayantolhyan/.codex/generated_images/01a2183e-d63b-7d11-a195-4d411cc941dc/exec-a8c1f898-4e4e-4d1f-a56c-d451cdda53e8.png"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+# Bharat — a story still being written
+
+Proposed identity, 26 November 2026. Local Annual Day invitation prototype; school name, date, venue, programme, meals and RSVP details are unconfirmed. The title is a creative proposal. No school emblem or institutional affiliation is implied.
+
+## Direction
+
+An illustrated theatre of memory, moving from midnight indigo engraving through ivory protest print to the colour of independence and a night sky of possibility. The biggest risk is spectacle overwhelming both history and practical invitation information. Keep event details persistent, text sparse and readable, and acknowledge Partition alongside freedom.
+
+Primary reference: https://www.sbs.com.au/theboat/ — live entry, storm sequence, oversized brush title, environmental layers, scroll pacing and small narrative text inspected. Adopt scene-led motion, negative space and optional audio; copy neither artwork, writing nor source. Reference rendered with clipping in the narrow browser viewport; do not reproduce that. https://zzstudio.design/projects/aesthetic-origins — live typography/palette and application imagery inspected as a documentation model only.
+
+## Typography
+
+Local Cormorant Garamond Regular and Italic (Google Fonts, SIL Open Font License): expressive display, 400; headings 56–180px desktop / 48–88px mobile, .88–1.02 line height, -.035em tracking. Narrative body 24–30px desktop / 22–26px mobile, 1.4 line height. Local DM Sans Regular (Google Fonts, OFL): interface/body, 14–16px; persistent micro-controls 13px desktop, 12px mobile, 11px at 320px, line height 1.5, restrained tracking. Georgia and system sans fallbacks. No remote font calls. Text stays real selectable HTML, not embedded in artwork. No fake Hindi lettering; multilingual content requires editorial input.
+
+## Palette
+
+| Token | HEX | Role |
+|---|---|---|
+| Ink | #101f29 | Opening, persistent chrome, text on paper |
+| Paper | #f1ead8 | Text on ink, protest chapter, invitation |
+| Saffron | #e8aa61 | Date accents, active progress, primary action |
+| Patina | #9db6b6 | Secondary text on ink |
+| Forest | #304e46 | Post-independence pigment |
+| Carmine | #863f31 | Print annotation on paper |
+
+Text is backed by a dark scrim on busy imagery. Measured contrast: Paper/Ink 14.00:1; Saffron/Ink 8.28:1; Patina/Ink 7.84:1; Carmine/Paper 6.32:1; Paper/Forest 7.60:1. These are flat token pairs, not a whole-page accessibility certification. Viewport evidence is recorded in QA.md. No low-opacity body copy. State always includes a label/icon, never colour alone.
+
+## Composition
+
+Edge-to-edge scenes; asymmetrical title at left and architecture at right. Desktop 7vw gutters, 36rem maximum narrative measure. Mobile 24px gutters, art deliberately cropped toward the subject, text on a strong ink scrim. Spacing: 4/8/12/16/24/32/48/64/96px. No card grid, no rounded page frame, no central control dock. Buttons minimum 44px hit area; unobtrusive text controls on a small ink background. Hairlines only for chapter navigation and actual programme rows. Dialog 42rem max width, mobile full width with 16px outer margin. Focus ring saffron on ink, ink on paper.
+
+## Artwork and provenance
+
+Five original AI-generated raster illustrations: 1857 foreground people; Delhi gateway; 1930 procession; independence dawn; student and scientific horizon. Illustrative reconstructions, never presented as historical records. Prompts recorded in ASSETS.md. No SBS assets/code, third-party music or archival recordings. Original synthesized wind, low harmonic bed, paper rustle and transition tones use Web Audio; start only by explicit sound activation. Font licences bundled. No school logo supplied.
+
+## Interactions
+
+Native document scrolling; sticky scene canvases and transform/opacity layers controlled by one passive scroll listener and requestAnimationFrame. No scroll hijacking. Intro link jumps to 1857. Chapter drawer provides direct scene links and current location. Immediate event dialog, Escape/backdrop close, native focus trapping/restoration. Fullscreen offered only if browser supports it; failures reported. Auto-scroll is opt-in, pause/resume, stops on user scroll input, navigation, dialog, hidden tab and story end. Sound is off by default, has volume control, suspends on hidden tabs. Motion preference follows the OS, with an additional explicit reduced-motion control; reduced mode disables parallax/tearing and auto-scroll and uses shorter static scenes. No flashing effects. Content remains readable without JavaScript.
+
+## Board and implementation
+
+Board: [design/brand-board.html](dist/design/brand-board.html), showing palette, actual local fonts, controls, desktop/mobile compositions and artwork. Site: dist/index.html, tokens/styles in dist/styles.css, interaction state in dist/story.js. Dependency-free static site, no authentication, database, backend or analytics. Event placeholders live in semantic HTML in both event dialog and epilogue; populate together when approved.
+
+## Open decisions
+
+School identity, invitation wording, language requirements, actual programme, dates/times, venue/map, food/allergens, accessibility/contact and RSVP method require school confirmation. No fabricated calendar download or map link. Historical narrative is abbreviated and requires school editorial review. Award quality is an aspiration, not verified recognition. Device audio/fullscreen support needs real iOS/Android testing.
+
+
+## Mobile film expansion — 27 November 2026
+
+User requested more visual detail, a longer story and phone-first execution. Preserve the selected identity; expand it rather than replace it. Canonical project destination: the user’s Annual Day Invitation/Invitation code folder. Workspace bharat-mobile is the working staging copy.
+
+Ten scenes: prologue (10s), 1857 (23s), swadeshi/1905 onwards (17s), Salt March/1930 (20s), Quit India/1942 (13s), independence/1947 (28s), nation-building/1950 onwards (22s), lunar exploration/2023 (17s), present/future students (16s), invitation (14s). Total guided time 180s, independent of viewport height; manual scroll remains unconstrained. The 1942 title is editorial language, not a fabricated quotation. The 1950 paper is explicitly an editorial interpretation, not an archive facsimile.
+
+Three new portrait engravings: spinning cotton; classroom, agriculture and dam; lunar robotic mission. Eight original assets total. Desktop and 900px-wide mobile artwork derivatives use responsive pictures. Only opening artwork and nearby scenes are loaded at entry; later scenes load using IntersectionObserver. Font files are locally compressed WOFF. The independence monochrome-to-colour treatment crossfades two image layers with a static grayscale filter, rather than changing a filter every scroll frame. No continuously animated particle canvas or device sensors.
+
+mobile.css extends the original styles without replacing the palette and typographic identity. Smallest tested layout target 320px width. Persistent controls maintain 44px hit height and safe-area inset; date remains in Chapters on small screens. Higher-density details include drawn cotton threads, period broadside type, an editorial constitutional leaf, landscape labels, a lunar targeting annotation, and original chapter sound cues.
+
+Split index.html is the network-efficient edition. Portable Bharat.html embeds each deferred image once, using mobile-resolution art; it is for direct offline review. It preserves full interactive content but is not the distribution format to host for minimum initial transfer. Root documents contain no official school details. Real iOS/Android/WhatsApp-device and measured low-bandwidth performance checks remain necessary; do not call the site 100% optimized without those measurements.
+
+
+## Scored cinematic edition — 27 November 2026
+
+This section supersedes earlier runtime, font and artwork counts. User explicitly requested music, 10–20 additional illustrations, alternating directions and GSAP choreography. Added twelve separate generated images, bringing the original artwork total to twenty. The additional frames are not generic shapes or stock footage: rider, empty home, locally woven cloth, salt held in a hand, long procession, printing press, displaced family, mother and child at freedom’s dawn, a writing room, irrigated fields, women in science and schoolchildren backstage. Prompts and original paths: cinema-artwork.json; choreography/placement: cinema-scenes.json.
+
+The narrative alternates collective resolve and individual experience. Partition is a restrained scene of displacement without graphic violence. Its music cue falls to a sparse solo motif before the warmer dawn section. The stage image is a fictional performance, not a photograph or claim about the school.
+
+**Typography:** Cormorant Garamond remains the primary narrative/display voice; DM Sans remains the quiet interface. Added local Archivo Black Regular for the 1942 protest broadside (46–142px, 1.02 line height), and Caveat Regular for handwritten marginal captions (25–48px, 1.1 line height). Four families have distinct era/functional roles; do not add arbitrary font changes. New font sources are Google Fonts; both OFL licences are bundled. Ashes #292b30 is the restrained grief pigment; existing indigo/ivory/saffron/forest/carmine remain canonical. All critical text keeps a scrim/clear field.
+
+**Motion:** Vendored GSAP 3.15.1 core, with its original copyright/licence notice, drives paused per-scene timelines through the native scroll clock. A frame enters from either left or right, settles with a small camera move and overlaps the preceding image. No library captures wheel/touch input, and no second scroll physics layer fights the browser. Source cinema.js and cinema.css extend the original controller. Reduced motion reparents the sequences into a static reading gallery and disables guided scrolling. Contextual text/captions remain HTML.
+
+**Score:** A Story Still Being Written, an original 240-second synthesized stereo composition. Authored melody, chord changes, string-like pads, flute-like voice, plucked tones, bells and restrained percussion; no borrowed song, recording or sound sample. Re-render source is music-source/compose_score.py. MP3 is 112 kb/s stereo, 3,361,057 bytes, requested only after audio activation in the split site. The hero explicitly offers Play with music. Pause/navigation/hidden tab stop playback; resume seeks to the film clock. Music volume also scales the quieter original effects. Device/headphone listening remains necessary before a final mix is approved.
+
+**Pacing:** Same ten chapters, now 240 seconds to give twenty images breathing room. Durations: 10,30,22,27,20,40,34,20,20,17 seconds. Main invitation access remains immediate; manual scrolling has no time limit. Final practical details remain placeholders.
+
+**Delivery:** index.html is preferred for eventual hosting, with progressive artwork loading and optional music download. Generated Bharat.html includes the score, GSAP, fonts and phone artwork for offline review, approximately 9.32 MiB; this larger all-in-one file is not the low-transfer hosted edition. No deployment is authorized.
+
+
+## Scenic motion refinement — Shopify reference, 27 November 2026
+
+Live reference https://www.shopify.com/editions/winter2026 inspected at desktop and 390px portrait: painted figures separated from the landscape, a central focal point with fine radial construction lines, an opening composition that repositions into the chapter view on scroll, a bright transition between reaching hands, rough paper boundaries, and quieter typographic editorial sections. Some embedded product demonstrations reported unavailable media; those were not evaluated. No Shopify artwork, product UI, shaders, code or audio are reused.
+
+Adaptation: an original engraved sun/sky instrument behind Delhi, foreground cloud contours and a migratory-bird layer, a short title entrance that finishes in under three seconds, and scroll-linked environmental details specific to the chapter (cotton filament, salt-tide marks, ink impressions, dawn seam, lunar trajectories). The sun is a creative symbol, not a school or government emblem. A rough print edge joins paper and ink chapters. The 1947 seam carries a narrow warm opening, separating the grief scene from dawn without celebratory flashing. This builds depth through foreground/middle/background movement, preserving the existing print palette, four font roles, and twenty illustrations.
+
+One focal point at a time. Background line opacity stays below .25; no decorative text, rotating UI, cursor dependency, scrolling physics replacement, or continuous full-screen particle simulation. New environmental movement is driven by the existing scroll clock and freezes when the reader stops. A single brief entrance is the only time-driven effect. Reduced motion removes environmental movement and the entrance; substantive art stays available. The cinematic sources remain canonical; stagecraft.js/css extend them. No new runtime library or external asset request.
+
+Verification target: phone widths 320 and 390, desktop, readable hero/actions, late chapter overlays, reduced motion, timeline unchanged at 240s, local/portable build. Recognition remains an aspiration, not an endorsement or expected result.
+
+
+## Evidence-led editorial pass — REA workflow, 27 November 2026
+
+The user explicitly selected https://github.com/morluto/rea. Read the installed reverse-engineer-anything skill (v24) and current repository description. No connected REA tools; official CLI diagnostic refused Node 25.2.1 (supported release required). No engine analysis or REA Evidence IDs were produced. Apply the skill’s observe → trace → reconstruct → verify method with browser/source evidence; do not claim a REA engine scan.
+
+Observed weakness: at 390px, cloth chapter progress .814 had heading/body opacity 1, memory artwork opacity 1 and handwritten caption opacity 1. The main narrative crossed the market subjects. Source trace: cinema.js faded notes but left threads/voices copy permanently visible. Design change: narration yields before the new picture settles, then its caption appears as a separate beat. The 1857 rider yields back to the narrative before the empty home enters. The midnight chapter separates displacement, the opening seam, independence copy, and family hope. Existing type, palette, drawings, music, 240s runtime and native scroll stay canonical.
+
+Image entrances use a restrained paper tilt and counter-moving image/caption layers rather than moving every layer identically. Caption entrance follows the image and returns to a static, fully visible position in reduced motion. No extra library, asset or tracking is added. Practical event access remains immediate. Evidence and limitations: INVESTIGATION.md.
+
+
+## Layered theatre edition — 27 November 2026
+
+Implementing the REA investigation’s core lesson: author independent scenic layers against a shared scroll clock. The hero becomes a distant sky/city plate, a transparent original gateway, engraved atmosphere and foreground print contours; the 1857 foreground is cleaned and staged separately. A scene-camera data module records normalized keyframes, interpolation and the original 1947 aperture. Native scrolling, four-minute playback, existing original score and all invitation controls remain canonical. No Shopify assets, code or authored keyframes are reused.
+
+The biggest risk is adding depth at the cost of phone rendering or text clarity. Use a few DOM image layers and transforms instead of a full WebGL stack. Fine-pointer desktop may receive a small bounded pointer offset; touch/reduced-motion paths do not. No continuously running ambient render loop. The 1947 effect is one deterministic organic ink aperture, paired with a restrained light edge, followed by the existing independence reading and family beat. Reduced motion exposes the existing complete static narrative and removes all aperture/camera movement. Asset generation is for original landscape/cutout layers and refinement of the existing figures, with prompts and provenance retained.
+
+Opening camera direction: horizon nearly still, gateway advances and drifts laterally, print contours move faster at the near edge. Text stays in a stable reading plane. 1857: people and architecture have distinct camera tracks, returning to an unobstructed narration beat. Motion data is testable and reversible; no easing loop or second scroll physics layer. First-frame art and title remain visible immediately; extra layers enhance the ready base art rather than gating entry behind a loader. Quality remains unverified on physical iOS/Android devices until those checks are performed.
+
+Layer asset prompts and original generation paths: camera-artwork-v4.json. The source PNG alpha is preserved in WebP. Phone sky and gateway together add 160,608 bytes; original hero remains available until both layers load. Portable edition is approximately 9.45 MiB. Quality tiers select bounded depth for fine pointers, smaller motion for touch/data-saving/low-memory paths, and no camera movement for reduced motion. This is capability-based behavior, not measured physical-device performance. The 1942 stage correctly uses Carmine under ivory type, restoring the documented 6.32:1 flat pair.

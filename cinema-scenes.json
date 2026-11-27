@@ -1,0 +1,97 @@
+[
+  {
+    "scene": "spark",
+    "asset": "resistance-rider",
+    "direction": "left",
+    "start": 0.16,
+    "caption": "Resolve has a human face.",
+    "alt": "An anonymous Indian woman riding a horse through a nineteenth-century lane"
+  },
+  {
+    "scene": "spark",
+    "asset": "empty-home",
+    "direction": "right",
+    "start": 0.7,
+    "caption": "Absence leaves its own imprint.",
+    "alt": "An empty historic Indian doorway with an oil lamp and wooden toy"
+  },
+  {
+    "scene": "threads",
+    "asset": "cloth-market",
+    "direction": "right",
+    "start": 0.35,
+    "caption": "Dignity, in the things we make.",
+    "alt": "A weaver handing locally woven cloth to a young woman"
+  },
+  {
+    "scene": "voices",
+    "asset": "salt-hand",
+    "direction": "left",
+    "start": 0.18,
+    "caption": "A small act. A shared refusal.",
+    "alt": "A weathered hand holding salt on the coast"
+  },
+  {
+    "scene": "voices",
+    "asset": "long-march",
+    "direction": "right",
+    "start": 0.6,
+    "caption": "A road made by many feet.",
+    "alt": "A long procession of women and men walking beside a railway"
+  },
+  {
+    "scene": "resolve",
+    "asset": "printing-press",
+    "direction": "left",
+    "start": 0.25,
+    "caption": "A voice, passed from hand to hand.",
+    "alt": "Two people working a hand-operated printing press by lamplight"
+  },
+  {
+    "scene": "dawn",
+    "asset": "partition-station",
+    "direction": "left",
+    "start": 0.02,
+    "caption": "Freedom did not erase the loss.",
+    "alt": "A displaced family waiting at a railway platform in 1947"
+  },
+  {
+    "scene": "dawn",
+    "asset": "freedom-family",
+    "direction": "right",
+    "start": 0.72,
+    "caption": "Hope arrived carrying memory.",
+    "alt": "A mother and child looking towards a flag at dawn"
+  },
+  {
+    "scene": "republic",
+    "asset": "constitution-desk",
+    "direction": "right",
+    "start": 0.5,
+    "caption": "The patient work of a republic.",
+    "alt": "Anonymous people reading blank folios in a mid-century writing room"
+  },
+  {
+    "scene": "republic",
+    "asset": "green-fields",
+    "direction": "left",
+    "start": 0.78,
+    "caption": "A future grown from the earth.",
+    "alt": "Farmers opening an irrigation channel between fields"
+  },
+  {
+    "scene": "possibility",
+    "asset": "women-in-science",
+    "direction": "right",
+    "start": 0.4,
+    "caption": "Curiosity becomes possibility.",
+    "alt": "Two Indian women working together in a laboratory"
+  },
+  {
+    "scene": "invitation",
+    "asset": "backstage-future",
+    "direction": "right",
+    "start": 0,
+    "caption": "And now, their turn."
+  }
+]
