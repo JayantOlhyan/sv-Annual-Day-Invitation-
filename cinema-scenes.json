@@ -25,26 +25,25 @@
   {
     "scene": "voices",
     "asset": "salt-hand",
-    "direction": "left",
-    "start": 0.18,
+    "start": 0.54,
     "caption": "A small act. A shared refusal.",
-    "alt": "A weathered hand holding salt on the coast"
+    "alt": "A weathered hand holding salt on the coast",
+    "dissolve": 0.27
   },
   {
     "scene": "voices",
     "asset": "long-march",
-    "direction": "right",
-    "start": 0.6,
     "caption": "A road made by many feet.",
-    "alt": "A long procession of women and men walking beside a railway"
+    "alt": "A long procession of women and men walking beside a railway",
+    "static": true
   },
   {
     "scene": "resolve",
     "asset": "printing-press",
-    "direction": "left",
-    "start": 0.25,
+    "start": 0.35,
     "caption": "A voice, passed from hand to hand.",
-    "alt": "Two people working a hand-operated printing press by lamplight"
+    "alt": "Two people working a hand-operated printing press by lamplight",
+    "dissolve": 0.25
   },
   {
     "scene": "dawn",
@@ -57,26 +56,25 @@
   {
     "scene": "dawn",
     "asset": "freedom-family",
-    "direction": "right",
-    "start": 0.72,
+    "start": 0.78,
     "caption": "Hope arrived carrying memory.",
-    "alt": "A mother and child looking towards a flag at dawn"
+    "alt": "A mother and child looking towards a flag at dawn",
+    "dissolve": 0.18
   },
   {
     "scene": "republic",
     "asset": "constitution-desk",
-    "direction": "right",
-    "start": 0.5,
+    "start": 0.67,
     "caption": "The patient work of a republic.",
-    "alt": "Anonymous people reading blank folios in a mid-century writing room"
+    "alt": "Anonymous people reading blank folios in a mid-century writing room",
+    "dissolve": 0.25
   },
   {
     "scene": "republic",
     "asset": "green-fields",
-    "direction": "left",
-    "start": 0.78,
     "caption": "A future grown from the earth.",
-    "alt": "Farmers opening an irrigation channel between fields"
+    "alt": "Farmers opening an irrigation channel between fields",
+    "static": true
   },
   {
     "scene": "possibility",

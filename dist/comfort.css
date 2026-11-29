@@ -61,3 +61,17 @@ dialog{border-radius:var(--panel-radius);border-color:#9db6b633;box-shadow:0 16p
 @media(orientation:landscape) and (max-height:500px){
  html:not(.reduced-motion) .mobile-edition .story-controls{height:56px;bottom:max(8px,env(safe-area-inset-bottom));padding:5px 8px;gap:6px}
 }
+
+.event-list dd{min-width:0;overflow-wrap:break-word}
+.venue-map{white-space:normal;max-width:100%}
+@media(max-width:360px){
+ .mobile-edition .story-controls .playback button{min-width:44px}
+ .mobile-edition .story-controls .fullscreen{flex-shrink:0}
+ .mobile-edition .chapter-list a{grid-template-columns:minmax(58px,26%) minmax(0,1fr);gap:8px}
+ .mobile-edition .chapter-list a>span:last-child{font-size:21px;overflow-wrap:break-word}
+}
+.mobile-edition .story-controls .fullscreen[hidden]{display:none}
+@media(max-width:360px){
+ .mobile-edition .story-controls .chapter-toggle{min-width:44px}
+ .mobile-edition .story-controls .chapter-toggle svg{display:none}
+}

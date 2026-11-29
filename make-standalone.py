@@ -12,7 +12,7 @@ html=(root/'index.html').read_text()
 # Strip split-release cache keys before inlining canonical sources.
 html=re.sub(r'(\.(?:js|css))\?v=[^\"]+', r'\1', html)
 # Bundle each illustration once. Alias desktop requests to phone-resolution art in the portable edition.
-paths=set(re.findall(r'data-src(?:set)?="(assets/[^"]+)"',html))
+paths=set(re.findall(r'data-(?:src(?:set)?|motion-src)="(assets/[^"]+)"',html))
 aliases={path:mobile_path(path) for path in sorted(paths)}
 files={path:data_url(path) for path in sorted(set(aliases.values()))}
 registry='<script>(()=>{const files='+json.dumps(files,separators=(',',':'))+';const aliases='+json.dumps(aliases,separators=(',',':'))+';window.BharatAssets=Object.fromEntries(Object.entries(aliases).map(([key,value])=>[key,files[value]]));})();</script>'
@@ -27,7 +27,7 @@ def inline_css(css):
 for name in ['styles.css','mobile.css','cinema.css','stagecraft.css','scene-camera.css','landscape.css','comfort.css']:
     html=html.replace(f'<link rel="stylesheet" href="{name}">','<style>'+inline_css((root/name).read_text())+'</style>')
 for name in ['vendor/gsap.min.js','timeline.js','stagecraft.js','scene-camera.js','cinema.js','story.js']: html=html.replace(f'<script src="{name}" defer></script>','')
-html=re.sub(r'(?<!data-)(src|srcset)="(assets/[^"]+)"',lambda m:m[1]+'="'+data_url(mobile_path(m[2]))+'"',html)
+html=re.sub(r'(?<=\s)(src|srcset)="(assets/[^"]+)"',lambda m:m[1]+'="'+data_url(mobile_path(m[2]))+'"',html)
 html=html.replace('href="assets/sun.svg"','href="'+data_url('assets/sun.svg')+'"')
 html=re.sub(r' style="--fallback-art:url\(assets/[^)]+\)"','',html)
 html=html.replace('</head>',registry+'</head>')

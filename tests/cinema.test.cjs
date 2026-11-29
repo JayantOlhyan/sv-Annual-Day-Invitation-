@@ -14,11 +14,18 @@ test('twelve additional unique artworks are included and deferred',()=>{
  }
 });
 test('both directions are used and all shot entrances fit the scroll interval',()=>{
- assert.ok(shots.filter(s=>s.direction==='left').length>=4);
- assert.ok(shots.filter(s=>s.direction==='right').length>=4);
- for(const shot of shots.filter(shot=>shot.direction)) assert.ok(shot.start>=0&&shot.start+.16<=1);
+ assert.ok(shots.some(s=>s.direction==='left'));
+ assert.ok(shots.some(s=>s.direction==='right'));
+ for(const shot of shots.filter(shot=>!shot.static)) assert.ok(shot.start>=0&&shot.start+(shot.dissolve ?? .16)<=1);
 });
-test('music is bundled and not requested before a user activates it',()=>{
+test('Salt March holds the procession and has a single, late dissolve',()=>{
+ const moving = shots.filter(shot=>shot.scene==='voices' && !shot.static);
+ assert.equal(moving.length,1);
+ assert.equal(moving[0].asset,'salt-hand');
+ assert.ok(moving[0].start>=.5 && moving[0].dissolve>=.25);
+ assert.match(html,/<figure class="memory-frame" data-asset="long-march" data-static>/);
+});
+test('music is bundled and its initial request is owned by playback',()=>{
  assert.ok(fs.statSync(path.join(root,'dist/assets/bharat-score-120.mp3')).size>100000);
  assert.match(html,/<audio id="score" preload="none" data-src="assets\/bharat-score-120.mp3"/);
  assert.ok(!html.includes('<audio id="score" src='));

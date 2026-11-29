@@ -25,7 +25,10 @@
   const assetURL = (path) => window.BharatAssets?.[path] || path;
   const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
   const styleNodes = new Map();
-  let audio = null, soundEnabled = false, audioBusy = false, lastDawnProgress = 0;
+  let audio = null, soundEnabled = false, needsGesture = false, lastDawnProgress = 0;
+  let musicPreferred = true, resumeAfterDialog = false, resumeOnReturn = false;
+  let scrollYieldTimer = 0;
+  try { musicPreferred = localStorage.getItem('bharat-music') !== 'off'; } catch {}
   let musicWanted = false, musicRequest = 0;
   const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
   const ramp = (v, start, end) => {
@@ -92,24 +95,24 @@
           word.style.opacity = 1;
         });
       } else if (scene.id === 'republic') {
-        const documentBeat = ramp(p,.3,.58);
+        const documentBeat = ramp(p,.27,.41);
         style('.republic .visual-copy','--base-alpha',1-documentBeat);
         style('.republic .visual-copy','transform',`translate3d(0,${documentBeat*-25}px,0)`);
-        style('.republic-document','--base-alpha',ramp(p,.42,.64));
-        style('.republic-document','transform',`translate3d(0,${(1-ramp(p,.42,.64))*35}px,0) rotate(${-3+p*4}deg)`);
+        style('.republic-document','--base-alpha',ramp(p,.38,.51));
+        style('.republic-document','transform',`translate3d(0,${(1-ramp(p,.38,.51))*35}px,0) rotate(${-3+p*4}deg)`);
         style('.republic-art','transform',`scale(${1.02+p*.035})`);
       } else if (scene.id === 'moon') {
         style('.moon-art','transform',`translate3d(0,${p*-24}px,0) scale(${1.02+p*.04})`);
         style('.lunar-reticle','opacity',ramp(p,.25,.6)*.7);
         style('.lunar-reticle','transform',`scale(${1.3-p*.3})`);
       } else if (scene.id === 'voices') {
-        style('.march-art', 'transform', `translate3d(${p * -4}%,0,0) scale(1.02)`);
+        style('.march-art', '--march-drift', p);
         style('.march-date', 'transform', `translate3d(0,${p * -22}px,0)`);
       } else if (scene.id === 'dawn') {
         if (p >= .5 && lastDawnProgress < .5 && soundEnabled && audio?.context.state === 'running') playChime(146.83);
         lastDawnProgress = p;
         const opening = ramp(p, .36, .60);
-        const copy = ramp(p, .52, .64);
+        const copy = ramp(p, .53, .64);
         style('.curtain-left', 'transform', `translate3d(${-opening * 108}%,0,0)`);
         style('.curtain-right', 'transform', `translate3d(${opening * 108}%,0,0)`);
         style('.dawn-numbers', 'opacity', 1 - ramp(p,.2,.47));
@@ -132,11 +135,19 @@
     watchButton.innerHTML = `${label} <span>${timeline.at(-1).to / 60} min</span>`;
   }
 
-  function setPlaying(value, reason = '') {
+  function setPlaying(value, reason = '', keepMusic = false) {
+    clearTimeout(scrollYieldTimer);
+    scrollYieldTimer = 0;
     cancelAnimationFrame(autoFrame);
     playing = value;
-    if (!playing) { stopMusic(); cinema?.pauseMedia?.(); }
-    else if(soundEnabled) { startMusic().catch(()=>announce('Music could not resume. Tap Music to retry.')); if(audio) audio.master.gain.setTargetAtTime(volume()*.15,audio.context.currentTime,.15); }
+    if (!playing) {
+      if (!keepMusic) {
+        stopMusic();
+        soundEnabled = false;
+      }
+      cinema?.pauseMedia?.();
+      soundState();
+    }
     autoButton.setAttribute('aria-pressed', String(playing));
     updateWatchButton();
     autoButton.querySelector('span').textContent = playing ? 'Pause' : hasPlayed ? 'Resume' : 'Play';
@@ -144,6 +155,7 @@
     if (playing) {
       hasPlayed = true; previousTime = null; filmTime = BharatTimeline.timeAt(timeline,scrollY);
       autoFrame = requestAnimationFrame(autoStep);
+      if (musicPreferred) requestMusic(!!navigator.userActivation?.isActive);
       announce('Auto-scroll started. Use Pause or scroll to pause.');
     } else if (reason) announce(reason);
   }
@@ -171,10 +183,21 @@
     if (playing && !soundEnabled) soundButton.click();
     else autoButton.click();
   });
-  const pauseFromInput = () => { if (playing) setPlaying(false, 'Auto-scroll paused.'); };
-  addEventListener('wheel', pauseFromInput, { passive: true });
-  addEventListener('touchmove', pauseFromInput, { passive: true });
-  $('#story').addEventListener('pointerdown', (event) => { if (!event.target.closest('#watch-story')) pauseFromInput(); }, { passive: true });
+  const pauseFromInput = () => { if (playing || scrollYieldTimer) setPlaying(false, 'Auto-scroll paused.'); };
+  const resumeWhenSettled = () => {
+    clearTimeout(scrollYieldTimer);
+    scrollYieldTimer = setTimeout(() => {
+      scrollYieldTimer = 0;
+      if (!document.hidden && !reduced && !dialogs.some((dialog) => dialog.open) && scrollY < timeline.at(-1).end - 2) setPlaying(true);
+    }, 1200);
+  };
+  const yieldToScroll = () => {
+    if (!playing && !scrollYieldTimer) return;
+    if (playing) setPlaying(false, '', true);
+    resumeWhenSettled();
+  };
+  addEventListener('wheel', yieldToScroll, { passive: true });
+  addEventListener('touchmove', yieldToScroll, { passive: true });
   addEventListener('keydown', (event) => {
     // Let controls own their keys: Space will dispatch a native button click on keyup.
     if (event.defaultPrevented || event.target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="slider"], [role="spinbutton"], [role="textbox"], [role="combobox"]')) return;
@@ -190,9 +213,9 @@
     autoButton.disabled = reduced;
     watchButton.disabled = reduced;
     autoButton.title = reduced ? 'Auto-scroll is disabled while reduced motion is enabled' : 'Play or pause automatic scrolling';
-    if (reduced && playing) setPlaying(false);
+    if (reduced && (playing || scrollYieldTimer)) setPlaying(false);
     // Remove inline animation state so switching modes never strands faded text.
-    stages.forEach((scene) => scene.querySelectorAll('[style]').forEach((node) => ['transform','opacity','filter','stroke-dashoffset','--base-alpha','--cinema-alpha'].forEach((property) => node.style.removeProperty(property))));
+    stages.forEach((scene) => scene.querySelectorAll('[style]').forEach((node) => ['transform','opacity','filter','stroke-dashoffset','--base-alpha','--cinema-alpha','--march-drift'].forEach((property) => node.style.removeProperty(property))));
     cinema?.setReduced(reduced);
     measure();
     if (readingScene) window.scrollTo({ top: readingScene.offsetTop, behavior: 'instant' });
@@ -201,12 +224,18 @@
   mediaMotion.addEventListener('change', (event) => applyMotion(event.matches));
 
   document.querySelectorAll('[data-open]').forEach((button) => button.addEventListener('click', () => {
+    resumeAfterDialog = playing || Boolean(scrollYieldTimer);
     setPlaying(false);
     const dialog = document.getElementById(button.dataset.open);
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else { announce('This browser does not support the invitation panel. The invitation is at the end of the story.'); $('#invitation').scrollIntoView(); }
   }));
   dialogs.forEach((dialog) => {
+    dialog.addEventListener('close', () => {
+      const resume = resumeAfterDialog;
+      resumeAfterDialog = false;
+      if (resume && !reduced && !document.hidden) setPlaying(true);
+    });
     dialog.querySelectorAll('.close-dialog').forEach((button) => button.addEventListener('click', () => dialog.close()));
     dialog.addEventListener('click', (event) => {
       if (event.target !== dialog) return;
@@ -217,10 +246,14 @@
   document.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener('click', (event) => {
     const target = document.getElementById(link.hash.slice(1));
     if (!target) return;
-    event.preventDefault(); setPlaying(false);
+    event.preventDefault();
+    const resume = (playing || resumeAfterDialog || scrollYieldTimer) && !reduced && target.id !== 'invitation';
+    resumeAfterDialog = false;
+    setPlaying(false);
     dialogs.forEach((dialog) => { if (dialog.open) dialog.close(); });
     history.replaceState(null, '', link.hash);
-    target.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+    target.scrollIntoView({ behavior: resume || reduced ? 'instant' : 'smooth', block: 'start' });
+    if (resume) setPlaying(true);
     // Move keyboard focus into the requested scene, preserving the native scroll.
     target.setAttribute('tabindex','-1'); target.focus({ preventScroll:true });
   }));
@@ -320,41 +353,84 @@
   function soundState() {
     updateWatchButton();
     soundButton.setAttribute('aria-pressed',String(soundEnabled));
-    soundButton.querySelector('span').textContent=soundEnabled ? 'Music on' : 'Music off';
+    soundButton.querySelector('span').textContent = soundEnabled ? 'Music on' : musicPreferred ? 'Tap sound' : 'Music off';
+    soundButton.setAttribute('aria-label',soundEnabled ? 'Mute music' : 'Enable music');
     soundButton.querySelector('svg').innerHTML=soundEnabled ? '<path d="m9 4-4 4H2v4h3l4 4zM13 7q4 3 0 6M15 4q7 6 0 12"/>' : '<path d="m9 4-4 4H2v4h3l4 4zM13 7l5 6m0-6-5 6"/>';
   }
-  soundButton.addEventListener('click', async () => {
-    if(audioBusy) return;
-    audioBusy=true; soundButton.classList.add('music-loading');
-    try {
-      if(!audio) audio=createAudio();
-      if(!soundEnabled) {
-        // Both play requests begin in the trusted click, before awaiting either promise.
-        const music=startMusic();
-        await Promise.all([audio.context.resume(),music]);
-        soundEnabled=true;
-        audio.master.gain.setTargetAtTime(musicWanted && !document.hidden ? volume()*.15 : 0,audio.context.currentTime,.15);
-        if (musicWanted && !document.hidden) setSoundScene(activeId);
-        if (document.hidden) await audio.context.suspend().catch(() => {});
-      } else {
-        soundEnabled=false;stopMusic();
-      }
-      soundState();announce(soundEnabled ? 'Original music and effects enabled.' : 'Music muted.');
-    } catch {
-      soundEnabled=false;stopMusic();soundState();
-      announce('Music could not start in this browser. Tap Music to retry.');
-    } finally { audioBusy=false;soundButton.classList.remove('music-loading'); }
+  function setMusicPreference(value) {
+    musicPreferred = value;
+    try { localStorage.setItem('bharat-music',value ? 'on' : 'off'); } catch {}
+  }
+
+  function requestMusic(userGesture = false) {
+    if (!musicPreferred || document.hidden || (needsGesture && !userGesture)) return;
+    // Start the media element inside a trusted click whenever the browser needs one.
+    const playback = startMusic();
+    const request = musicRequest;
+    if (userGesture) {
+      // Effects are optional. A suspended Web Audio context must not block the score.
+      try {
+        audio ||= createAudio();
+        audio.context.resume().then(() => {
+          if (soundEnabled && musicWanted && !document.hidden) {
+            audio.master.gain.setTargetAtTime(volume()*.15,audio.context.currentTime,.15);
+            setSoundScene(activeId);
+          }
+        }).catch(() => {});
+      } catch {}
+    }
+    playback.then(() => {
+      if (request !== musicRequest || !musicWanted || document.hidden) return;
+      needsGesture = false;
+      soundEnabled = true;
+      if (audio?.context.state === 'running') audio.master.gain.setTargetAtTime(volume()*.15,audio.context.currentTime,.15);
+      soundState();
+    }).catch((error) => {
+      if (request !== musicRequest) return;
+      soundEnabled = false;
+      needsGesture = error.name === 'NotAllowedError';
+      soundState();
+      if (userGesture && !needsGesture) announce('Music could not start. Tap sound to retry.');
+    });
+  }
+
+  soundButton.addEventListener('click', () => {
+    if (soundEnabled) {
+      setMusicPreference(false);
+      stopMusic();
+      soundEnabled = false;
+      soundState();
+      announce('Music muted.');
+      return;
+    }
+    setMusicPreference(true);
+    requestMusic(true);
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.isTrusted || !playing || soundEnabled || !musicPreferred) return;
+    if (event.target.closest('a, [data-open], #sound, #watch-story, #autoscroll, input, label')) return;
+    requestMusic(true);
   });
   volumeInput.addEventListener('input', () => {
     score.volume=volume();
     if(audio && soundEnabled && musicWanted && !document.hidden) audio.master.gain.setTargetAtTime(volume()*.15,audio.context.currentTime,.1);
   });
-  document.addEventListener('visibilitychange', async () => {
-    if (document.hidden) { setPlaying(false); if (audio) await audio.context.suspend().catch(() => {}); }
-    else if (audio && soundEnabled) await audio.context.resume().catch(() => announce('Tap Sound to resume audio.'));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      resumeOnReturn = playing || Boolean(scrollYieldTimer);
+      setPlaying(false);
+      audio?.context.suspend().catch(() => {});
+    } else if (resumeOnReturn && !reduced && !dialogs.some((dialog) => dialog.open)) {
+      resumeOnReturn = false;
+      audio?.context.resume().catch(() => {});
+      setPlaying(true);
+    }
   });
   addEventListener('pagehide', () => { setPlaying(false); if (audio) audio.context.suspend().catch(() => {}); });
-  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('scroll', () => {
+    schedule();
+    if (scrollYieldTimer) resumeWhenSettled();
+  }, { passive: true });
   addEventListener('resize', () => {
     const previous = {...readingPosition};
     measure();
@@ -400,7 +476,15 @@
   document.body.classList.add('enhanced');
   applyMotion(reduced);
   const freshStart = !performance.getEntriesByType('navigation').some(entry => entry.type === 'back_forward');
-  if (freshStart && !reduced && !document.hidden && !location.hash && scrollY < 2) setPlaying(true);
+  soundState();
+  if (freshStart && !reduced) {
+    const chapter = scenes.find((scene) => location.hash === `#${scene.id}`);
+    if (chapter) window.scrollTo({top:chapter.offsetTop,behavior:'instant'});
+    if ((!location.hash || chapter) && chapter?.id !== 'invitation') {
+      if (document.hidden) resumeOnReturn = true;
+      else setPlaying(true);
+    }
+  }
   document.fonts.ready.then(measure);
   addEventListener('load', measure, { once: true });
 })();

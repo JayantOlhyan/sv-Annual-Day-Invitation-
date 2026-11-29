@@ -14,7 +14,7 @@ class Check(HTMLParser):
         if 'id' in attrs:
             if attrs['id'] in self.ids: errors.append(f'{self.path}: duplicate id {attrs["id"]}')
             self.ids.add(attrs['id'])
-        for attr in ('src', 'href', 'srcset', 'data-src', 'data-srcset'):
+        for attr in ('src', 'href', 'srcset', 'data-src', 'data-srcset', 'data-motion-src'):
             value = attrs.get(attr, '')
             if value.startswith('#'): self.anchors.append(value[1:]); continue
             if not value or value.startswith(('https:', 'http:', 'data:', 'mailto:')): continue
