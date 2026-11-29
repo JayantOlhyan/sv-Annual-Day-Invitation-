@@ -82,12 +82,6 @@
       if (scene.id === 'prologue') {
         style('.hero-copy', 'transform', `translate3d(0,${p * -32}px,0)`);
         style('.hero-birds', 'transform', `translate3d(${-p * 70}px,${-p * 30}px,0)`);
-      } else if (scene.id === 'spark') {
-        const reveal = ramp(p, .20, .36);
-        style('.chapter-intro', '--base-alpha', 1 - reveal);
-        style('.chapter-intro', 'transform', `translate3d(0,${reveal * -45}px,0)`);
-        style('.spark-narrative', '--base-alpha', ramp(p, .37, .43));
-        style('.spark-narrative', 'transform', `translate3d(0,${(1 - ramp(p,.37,.43)) * 36}px,0)`);
       } else if (scene.id === 'threads') {
         style('.threads-art', 'transform', `translate3d(${p * -12}px,${p * -20}px,0) scale(${1.02+p*.035})`);
         scene.querySelectorAll('.thread-lines path').forEach((path,index) => path.style.strokeDashoffset = 1-ramp(p,.05+index*.07,.85));
@@ -128,7 +122,7 @@
       } else if (scene.id === 'possibility') {
         style('.future-art', 'transform', `translate3d(0,${p * -18}px,0) scale(${1.03 + p * .025})`);
       }
-      cinema?.update(scene.id,p);
+      cinema?.update(scene.id,p,playing && y + height * .12 >= top && y < top + sceneHeight);
     }
   }
   function schedule() { if (!pending) { pending = true; requestAnimationFrame(render); } }
@@ -141,7 +135,7 @@
   function setPlaying(value, reason = '') {
     cancelAnimationFrame(autoFrame);
     playing = value;
-    if (!playing) stopMusic();
+    if (!playing) { stopMusic(); cinema?.pauseMedia?.(); }
     else if(soundEnabled) { startMusic().catch(()=>announce('Music could not resume. Tap Music to retry.')); if(audio) audio.master.gain.setTargetAtTime(volume()*.15,audio.context.currentTime,.15); }
     autoButton.setAttribute('aria-pressed', String(playing));
     updateWatchButton();
@@ -402,7 +396,7 @@
     const near = new IntersectionObserver((entries) => entries.forEach(({target,isIntersecting}) => target.classList.toggle('is-near',isIntersecting)), { rootMargin:'50% 0px' });
     scenes.forEach((scene) => near.observe(scene));
   } else scenes.forEach(loadArtwork);
-  cinema=window.BharatCinema?.create(scenes) || null;
+  cinema=window.BharatCinema?.create(scenes,assetURL) || null;
   document.body.classList.add('enhanced');
   applyMotion(reduced);
   const freshStart = !performance.getEntriesByType('navigation').some(entry => entry.type === 'back_forward');

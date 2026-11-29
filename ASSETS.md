@@ -70,3 +70,5 @@ Original vector drawings authored in stagecraft.js and the rough edge in stagecr
 ## Layered theatre edition
 
 Three reworked assets generated with the built-in image tool using the existing original artwork as edit targets: hero-sky-v4, hero-gateway-v4 (alpha), people-1857-v4 (alpha). Complete prompts and original PNG locations: camera-artwork-v4.json. Compressed WebP masters and phone derivatives are bundled in dist/assets. Original PNGs remain at their generation paths; their alpha is preserved in the project WebPs. These are layer derivatives/refinements of original scenes, not archival images or new official school imagery. No Shopify artwork, models, shaders or animation keyframes were reused.
+
+**1857 rider clip.** `dist/assets/rider-1857-motion.mp4` is a silent 540 × 960 H.264 web encode of the user-approved generated clip `02-bharat-resolve-1857-mobile.mp4`. The matching first-frame poster is `dist/assets/rider-1857-poster.webp`. Both depict an imagined nineteenth-century scene. The 8-second source runs once during guided playback. The poster supplies the same composition for manual reading and media fallback.

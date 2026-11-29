@@ -10,13 +10,13 @@ test('twelve additional unique artworks are included and deferred',()=>{
  assert.equal(new Set(shots.map(s=>s.asset)).size,12);
  for(const shot of shots){
   assert.ok(fs.statSync(path.join(root,'dist/assets',shot.asset+'-mobile.webp')).size>1000);
-  assert.ok(html.includes('data-src="assets/'+shot.asset+'.webp"'));
+  assert.ok(html.includes('data-src="assets/'+(shot.poster || shot.asset)+'.webp"'));
  }
 });
 test('both directions are used and all shot entrances fit the scroll interval',()=>{
  assert.ok(shots.filter(s=>s.direction==='left').length>=4);
  assert.ok(shots.filter(s=>s.direction==='right').length>=4);
- for(const shot of shots) assert.ok(shot.start>=0&&shot.start+.16<=1);
+ for(const shot of shots.filter(shot=>shot.direction)) assert.ok(shot.start>=0&&shot.start+.16<=1);
 });
 test('music is bundled and not requested before a user activates it',()=>{
  assert.ok(fs.statSync(path.join(root,'dist/assets/bharat-score-120.mp3')).size>100000);

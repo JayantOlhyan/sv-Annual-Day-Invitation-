@@ -60,3 +60,16 @@ body:not(.enhanced) .memory-sequence{display:none}
 .reduced-motion .chapter-intro,.reduced-motion .spark-narrative,.reduced-motion .dawn-copy,.reduced-motion .voices-copy,.reduced-motion .threads .visual-copy{opacity:1!important;transform:none!important}
 /* Explicit starting values let GSAP reverse custom-property fades back to visible. */
 .chapter-intro,.spark-narrative,.dawn-copy,.republic .visual-copy,.republic-document,.dawn-prompt{--cinema-alpha:1}
+
+/* 1857 holds on one full-stage shot. The wide layout feathers the portrait into the ink. */
+html:not(.reduced-motion) .spark .memory-frame[data-static]{display:none}
+.rider-media,.rider-media picture,.rider-media video{position:absolute;inset:0}
+.rider-media video{width:100%;height:100%;opacity:0;transition:opacity .4s ease}
+.rider-media video.has-frame{opacity:1}
+.rider-media img,.rider-media video{object-fit:cover;object-position:center 48%}
+.spark [data-asset="resistance-rider"] .frame-veil{background:linear-gradient(180deg,#101f2966,transparent 47%,#101f29b8)}
+.reduced-motion .rider-media video{display:none}
+@media(min-width:701px), (orientation:landscape) and (min-width:600px){
+  .rider-media{left:auto;width:min(78%, 88svh);mask-image:linear-gradient(to right,transparent,#000 27%)}
+  .spark [data-asset="resistance-rider"] .frame-veil{background:linear-gradient(90deg,#101f29 0%,#101f2980 45%,transparent 75%),linear-gradient(0deg,#101f298c,transparent 42%)}
+}

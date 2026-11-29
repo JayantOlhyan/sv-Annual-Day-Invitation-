@@ -1,5 +1,11 @@
 # Bharat — a story still being written
 
+## 1857 rider transition — 29 November 2026
+
+The 1857 chapter opens on the three figures and gives the context copy its own beat. At 44–69% of the pinned scene, one full-stage dissolve brings in the rider. Keep her on screen through the handoff to Swadeshi. The empty doorway is available in static reading. The rider’s portrait fills the phone composition and feathers into the indigo field on wider screens. Its caption stays separate from the artwork.
+
+Guided playback can use the silent local clip once, with no loop. Its first frame doubles as the poster so loading, manual scrolling and reduced-motion reading share the same crop. The video starts only during the guided chapter and pauses with it. There is no media request in manual reading, reduced motion or browser data-saving mode. Keep the overall film at 120 seconds.
+
 ## Two-minute guided film — 29 November 2026
 
 A fresh visit starts the film silently. Pause is immediately available in the floating dock, and the hero offers Enable music. Manual navigation and backgrounding stop playback. Chapter links land in manual mode, and reduced motion opens into static reading. The ten scene budgets are 8, 14, 10, 12, 8, 20, 15, 10, 10 and 13 seconds.

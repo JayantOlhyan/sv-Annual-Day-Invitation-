@@ -2,18 +2,17 @@
   {
     "scene": "spark",
     "asset": "resistance-rider",
-    "direction": "left",
-    "start": 0.16,
+    "start": 0.44,
     "caption": "Resolve has a human face.",
-    "alt": "An anonymous Indian woman riding a horse through a nineteenth-century lane"
+    "alt": "An anonymous Indian woman riding a horse through a nineteenth-century lane",
+    "poster": "rider-1857-poster"
   },
   {
     "scene": "spark",
     "asset": "empty-home",
-    "direction": "right",
-    "start": 0.7,
     "caption": "Absence leaves its own imprint.",
-    "alt": "An empty historic Indian doorway with an oil lamp and wooden toy"
+    "alt": "An empty historic Indian doorway with an oil lamp and wooden toy",
+    "static": true
   },
   {
     "scene": "threads",
