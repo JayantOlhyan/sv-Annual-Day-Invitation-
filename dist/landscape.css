@@ -1,0 +1,97 @@
+/* Short phone viewports use a composed wide stage, with every reading beat above the controls. */
+@media (orientation:landscape) and (max-height:500px) and (min-width:600px) {
+ html:not(.reduced-motion) .mobile-edition{--chrome:calc(52px + env(safe-area-inset-bottom));--gutter:max(24px,env(safe-area-inset-left),5vw)}
+ html:not(.reduced-motion) .mobile-edition.enhanced .scene-stage{height:100svh;min-height:0}
+ html:not(.reduced-motion) .mobile-edition .masthead{height:60px;padding-block:4px}
+ html:not(.reduced-motion) .mobile-edition .wordmark span{font-size:22px}
+ html:not(.reduced-motion) .mobile-edition .sunmark{width:25px;height:25px}
+ html:not(.reduced-motion) .mobile-edition .edition{display:none}
+ html:not(.reduced-motion) .mobile-edition .hero-copy{top:76px;right:var(--gutter)}
+ html:not(.reduced-motion) .mobile-edition .opening-note{font-size:12px;margin-bottom:12px}
+ html:not(.reduced-motion) .mobile-edition h1{font-size:clamp(68px,11vw,86px)}
+ html:not(.reduced-motion) .mobile-edition .hero-subtitle{font-size:22px;margin-top:12px;line-height:1.15;max-width:430px}
+ html:not(.reduced-motion) .mobile-edition .hero-action{margin-top:14px;gap:20px}
+ html:not(.reduced-motion) .mobile-edition .watch-story{min-height:44px;padding:8px 12px}
+ html:not(.reduced-motion) .mobile-edition .hero-caption,
+ html:not(.reduced-motion) .mobile-edition .side-note,
+ html:not(.reduced-motion) .mobile-edition .opening-chronology{display:none}
+ html:not(.reduced-motion) .mobile-edition .chapter-label{font-size:11px}
+ html:not(.reduced-motion) .mobile-edition .chapter-intro{top:74px;max-width:65%}
+ html:not(.reduced-motion) .mobile-edition .era{font-size:62px;margin:8px 0}
+ html:not(.reduced-motion) .mobile-edition .chapter-intro h2{font-size:44px}
+ html:not(.reduced-motion) .mobile-edition .spark-narrative{top:76px;width:60%;max-width:510px;right:auto}
+ html:not(.reduced-motion) .mobile-edition .spark-narrative p:not(.location-note){font-size:20px;line-height:1.2;margin-top:12px}
+ html:not(.reduced-motion) .mobile-edition .ink-annotation{font-size:23px;margin-top:14px;max-width:none}
+ html:not(.reduced-motion) .mobile-edition .scene-footnote{font-size:10px;bottom:calc(var(--chrome) + 10px)}
+ html:not(.reduced-motion) .mobile-edition .visual-copy,
+ html:not(.reduced-motion) .mobile-edition .voices-copy{top:76px;left:var(--gutter);right:auto;width:60%;max-width:560px}
+ html:not(.reduced-motion) .mobile-edition .visual-copy h2,
+ html:not(.reduced-motion) .mobile-edition .voices-copy h2{font-size:44px;margin-top:10px}
+ html:not(.reduced-motion) .mobile-edition .visual-copy>p,
+ html:not(.reduced-motion) .mobile-edition .voices-copy>p{font-size:20px;line-height:1.2;margin-top:12px;max-width:400px}
+ html:not(.reduced-motion) .mobile-edition .object-caption,
+ html:not(.reduced-motion) .mobile-edition .voices-note{font-size:21px;bottom:calc(var(--chrome) + 12px)}
+ html:not(.reduced-motion) .mobile-edition .scene-year{font-size:58px;bottom:calc(var(--chrome) + 15px)}
+ html:not(.reduced-motion) .mobile-edition .march-date{font-size:92px;top:85px;bottom:auto}
+ html:not(.reduced-motion) .mobile-edition .resolve-edition{top:68px;padding-top:6px;font-size:11px}
+ html:not(.reduced-motion) .mobile-edition .broadside{top:108px}
+ html:not(.reduced-motion) .mobile-edition .broadside h2{display:flex;flex-wrap:wrap;align-items:baseline;font-size:48px;gap:14px;margin-top:14px}
+ html:not(.reduced-motion) .mobile-edition .broadside h2>span:nth-child(2){margin-left:0}
+ html:not(.reduced-motion) .mobile-edition .broadside>p{font-size:20px;margin-top:10px;max-width:none}
+ html:not(.reduced-motion) .mobile-edition .editorial-note{bottom:calc(var(--chrome) + 12px)}
+ html:not(.reduced-motion) .mobile-edition .dawn-copy{top:70px;left:var(--gutter);right:auto;max-width:60%}
+ html:not(.reduced-motion) .mobile-edition .dawn-date{font-size:18px;margin:8px 0}
+ html:not(.reduced-motion) .mobile-edition .dawn-copy h2{font-size:44px}
+ html:not(.reduced-motion) .mobile-edition .dawn-copy>p:not(.dawn-date){font-size:18px;line-height:1.2;margin-top:10px;max-width:500px}
+ html:not(.reduced-motion) .mobile-edition .dawn-prompt{bottom:calc(var(--chrome) + 18px);font-size:12px}
+ html:not(.reduced-motion) .mobile-edition .republic-document{top:78px;left:var(--gutter);width:320px;padding:18px}
+ html:not(.reduced-motion) .mobile-edition .republic-document>p{font-size:44px;margin:14px 0}
+ html:not(.reduced-motion) .mobile-edition .republic-document small{font-size:20px}
+ html:not(.reduced-motion) .mobile-edition .document-note{margin-top:16px}
+ html:not(.reduced-motion) .mobile-edition .landscape-labels{font-size:18px;bottom:calc(var(--chrome) + 12px)}
+ html:not(.reduced-motion) .mobile-edition .mission-note{bottom:calc(var(--chrome) + 10px);font-size:11px}
+ html:not(.reduced-motion) .mobile-edition .future-copy{top:70px;left:var(--gutter);right:auto;max-width:65%}
+ html:not(.reduced-motion) .mobile-edition .future-copy h2{font-size:42px;margin-top:10px}
+ html:not(.reduced-motion) .mobile-edition .future-copy>p{font-size:18px;line-height:1.2;margin-top:10px}
+ html:not(.reduced-motion) .mobile-edition .future-copy .future-final{margin-top:10px}
+ html:not(.reduced-motion) .mobile-edition .future-date{font-size:11px;bottom:calc(var(--chrome) + 12px)}
+ html:not(.reduced-motion) .mobile-edition .memory-frame figcaption{font-size:27px;bottom:calc(var(--chrome) + 14px);max-width:55%}
+ html:not(.reduced-motion) .mobile-edition .story-controls{padding-inline:var(--gutter);gap:14px}
+ html:not(.reduced-motion) .mobile-edition .story-controls button{font-size:11px}
+ html:not(.reduced-motion) .mobile-edition .current-year{display:none}
+ html:not(.reduced-motion) .mobile-edition .playback{gap:16px}
+ html:not(.reduced-motion) .mobile-edition .elapsed-time{font-size:11px;margin-left:0}
+}
+@media (orientation:landscape) and (max-height:360px) and (min-width:600px) {
+ html:not(.reduced-motion) .mobile-edition .hero-copy{top:64px}
+ html:not(.reduced-motion) .mobile-edition .opening-note{margin-bottom:8px;font-size:11px}
+ html:not(.reduced-motion) .mobile-edition h1{font-size:58px}
+ html:not(.reduced-motion) .mobile-edition .hero-subtitle{font-size:18px;margin-top:8px}
+ html:not(.reduced-motion) .mobile-edition .hero-action{margin-top:8px}
+ html:not(.reduced-motion) .mobile-edition .chapter-intro,
+ html:not(.reduced-motion) .mobile-edition .spark-narrative,
+ html:not(.reduced-motion) .mobile-edition .visual-copy,
+ html:not(.reduced-motion) .mobile-edition .voices-copy,
+ html:not(.reduced-motion) .mobile-edition .dawn-copy,
+ html:not(.reduced-motion) .mobile-edition .future-copy{top:62px}
+ html:not(.reduced-motion) .mobile-edition .era{font-size:46px;margin:5px 0}
+ html:not(.reduced-motion) .mobile-edition .chapter-intro h2,
+ html:not(.reduced-motion) .mobile-edition .visual-copy h2,
+ html:not(.reduced-motion) .mobile-edition .voices-copy h2,
+ html:not(.reduced-motion) .mobile-edition .dawn-copy h2,
+ html:not(.reduced-motion) .mobile-edition .future-copy h2{font-size:36px;margin-top:6px}
+ html:not(.reduced-motion) .mobile-edition .spark-narrative p:not(.location-note),
+ html:not(.reduced-motion) .mobile-edition .visual-copy>p,
+ html:not(.reduced-motion) .mobile-edition .voices-copy>p,
+ html:not(.reduced-motion) .mobile-edition .dawn-copy>p:not(.dawn-date),
+ html:not(.reduced-motion) .mobile-edition .future-copy>p{font-size:17px;margin-top:8px;line-height:1.15}
+ html:not(.reduced-motion) .mobile-edition .dawn-date{font-size:16px;margin:5px 0}
+ html:not(.reduced-motion) .mobile-edition .ink-annotation{font-size:21px;margin-top:10px}
+ html:not(.reduced-motion) .mobile-edition .republic-document{top:66px;padding:12px}
+ html:not(.reduced-motion) .mobile-edition .republic-document>p{font-size:36px;margin:8px 0}
+ html:not(.reduced-motion) .mobile-edition .document-note{margin-top:10px}
+ html:not(.reduced-motion) .mobile-edition .resolve-edition{top:60px}
+ html:not(.reduced-motion) .mobile-edition .broadside{top:94px}
+ html:not(.reduced-motion) .mobile-edition .broadside h2{font-size:36px;margin-top:8px}
+ html:not(.reduced-motion) .mobile-edition .broadside>p{font-size:18px;margin-top:8px}
+}
