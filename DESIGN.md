@@ -1,5 +1,11 @@
 # Bharat — a story still being written
 
+## Two-minute guided film — 29 November 2026
+
+A fresh visit starts the film silently. Pause is immediately available in the floating dock, and the hero offers Enable music. Manual navigation and backgrounding stop playback. Chapter links land in manual mode, and reduced motion opens into static reading. The ten scene budgets are 8, 14, 10, 12, 8, 20, 15, 10, 10 and 13 seconds.
+
+The opening text is readable immediately and settles over less than a second. Alternating picture entrances move about a quarter of the stage width while fading in; the underlying ink artwork stays visible. Scroll velocity carries through chapter boundaries and eases to a stop at the invitation. The recomposed 120-second score keeps the sparse 1947 passage before dawn. Existing still artwork and layered motion supply every chapter while separate video production continues.
+
 Proposed identity, 26 November 2026. Local Annual Day invitation prototype; school name, date, venue, programme, meals and RSVP details are unconfirmed. The title is a creative proposal. No school emblem or institutional affiliation is implied.
 
 ## Direction

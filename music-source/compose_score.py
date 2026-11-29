@@ -1,4 +1,4 @@
-"""Original four-minute score. No samples, recordings, borrowed melodies or network calls.
+"""Original two-minute score. No samples, recordings, borrowed melodies or network calls.
 
 Requires NumPy/SciPy to re-render; the website plays the bundled MP3 without them.
 Usage: python3 music-source/compose_score.py /tmp/bharat-score.wav
@@ -9,7 +9,7 @@ from scipy import signal
 from scipy.io import wavfile
 
 SR = 24000
-DURATION = 240
+DURATION = 120
 rng = np.random.default_rng(18571947)
 mix = np.zeros((SR * DURATION, 2), dtype=np.float32)
 
@@ -64,15 +64,15 @@ def drum(start, level=.035, high=False):
 
 # Cues follow the actual chapter durations. Notes and phrases were authored for this project.
 sections=[
- (0,40,[[50,57,60],[46,53,57],[53,57,60],[48,55,60]],.025),
- (40,89,[[50,57,62],[48,55,60],[46,53,58],[50,57,60]],.033),
- (89,109,[[50,57,60],[48,55,60],[46,53,57],[45,52,57]],.039),
- (109,129,[[50,57,60],[45,52,57]],.020),
- (129,149,[[53,57,60],[58,62,65],[48,55,60],[53,57,62]],.043),
- (149,183,[[53,57,60],[58,62,65],[50,57,62],[48,55,60]],.040),
- (183,203,[[53,60,67],[48,55,62],[50,57,64],[53,60,65]],.025),
- (203,223,[[53,57,60],[48,55,60],[50,57,62],[58,62,65]],.047),
- (223,240,[[53,57,60],[58,62,65],[53,60,67]],.034),
+ (0,22,[[50,57,60],[46,53,57],[53,57,60],[48,55,60]],.025),
+ (22,44,[[50,57,62],[48,55,60],[46,53,58],[50,57,60]],.033),
+ (44,52,[[50,57,60],[48,55,60],[46,53,57],[45,52,57]],.039),
+ (52,62,[[50,57,60],[45,52,57]],.020),
+ (62,72,[[53,57,60],[58,62,65],[48,55,60],[53,57,62]],.043),
+ (72,87,[[53,57,60],[58,62,65],[50,57,62],[48,55,60]],.040),
+ (87,97,[[53,60,67],[48,55,62],[50,57,64],[53,60,65]],.025),
+ (97,107,[[53,57,60],[48,55,60],[50,57,62],[58,62,65]],.047),
+ (107,120,[[53,57,60],[58,62,65],[53,60,67]],.034),
 ]
 for start,end,chords,level in sections:
     step=(end-start)/len(chords)
@@ -84,38 +84,36 @@ for start,end,chords,level in sections:
 
 # Sparse original motifs: the same interval idea becomes warmer after the midnight threshold.
 phrases=[
- (4,[62,65,67,69,67,65,62],[2.4,1.8,2.4,3.0,1.8,2.4,4.0],.051),
- (24,[69,67,65,62,60,62],[2.1,2.1,2.7,2.1,2.8,4.3],.048),
- (45,[62,65,67,69,72,69,67,65],[1.6,1.6,1.6,2.4,2.4,1.6,1.6,3.2],.050),
- (68,[65,67,69,67,65,62],[2.2,2.2,3.2,2.2,2.2,3.5],.054),
- (92,[62,65,67,69,67],[1.8,1.8,2.2,2.2,3.1],.050),
- (111,[65,64,62,60,62],[3.2,2.8,3.0,3.0,4.4],.044),
- (131,[65,69,72,74,72,69,67,65],[1.6,1.6,2.0,2.4,1.6,1.6,1.6,3.0],.057),
- (152,[65,67,69,72,69,67,65],[2.1,2.1,2.1,3.2,2.1,2.1,4.0],.055),
- (175,[69,67,65],[1.6,1.6,4.0],.046),
- (205,[65,69,72,74,76,74,72,69],[1.6,1.6,1.6,2.4,2.4,1.6,1.6,3.0],.061),
- (225,[69,67,65,62,65],[1.8,1.8,2.5,2.1,4.2],.050),
+ (2,[62,65,67,69,65,62],[1.2,1.0,1.6,2.1,1.4,2.4],.051),
+ (13,[69,67,65,62,60,62],[1.2,1.1,1.4,1.5,1.2,2.1],.048),
+ (23,[62,65,67,69,72,69,67,65],[.9,.9,1.0,1.2,1.2,.9,.9,1.5],.050),
+ (34,[65,67,69,67,65,62],[1.2,1.2,1.6,1.2,1.2,2.2],.054),
+ (45,[62,65,67,69,67],[.9,.9,1.2,1.2,2.2],.050),
+ (53,[65,64,62,60,62],[1.4,1.4,1.5,1.4,2.3],.044),
+ (63,[65,69,72,74,72,69,67,65],[.9,.9,1.2,1.3,.8,.8,.8,1.2],.057),
+ (74,[65,67,69,72,69,67,65],[1.2,1.2,1.4,1.7,1.2,1.2,2.1],.055),
+ (98,[65,69,72,74,76,74,72,69],[.8,.8,.8,1.2,1.2,.8,.8,1.4],.061),
+ (108,[69,67,65,62,65],[1.1,1.1,1.5,1.5,2.8],.050),
 ]
 for start,notes,lengths,level in phrases:
     cursor=start
-    for i,(midi,length) in enumerate(zip(notes,lengths)):
+    for midi,length in zip(notes,lengths):
         note(cursor,length+.25,midi,level,'flute',.12)
-        if start>=129 and start<183: note(cursor,length+1,midi-12,level*.5,'piano',-.4)
+        if 62<=start<87: note(cursor,length+1,midi-12,level*.5,'piano',-.4)
         cursor+=length
 
-# Gentle pulse of collective resolve, absent during the grief cue.
+# Keep the original gentle pulse, with room for silence during the grief cue.
 beat=60/72
-for start,end in [(40,109),(149,183),(203,223)]:
-    cursor=start;index=0
-    while cursor<end-.5:
-        if index%2==0: drum(cursor,.023 if start<89 else .031)
+for start,end,section in [(22,52,1),(72,87,5),(97,107,7)]:
+    for index,cursor in enumerate(np.arange(start,end-.5,beat)):
+        if index%2==0: drum(cursor,.023 if start<44 else .031)
         if index%4==3: drum(cursor,.022,True)
-        chord=sections[1][2][(index//8)%4] if start<109 else sections[5][2][(index//8)%4]
+        chords=sections[section][2]
+        chord=chords[(index//8)%len(chords)]
         note(cursor,2.4,chord[index%3]+12,.017,'pluck',-.25 if index%2 else .25)
-        cursor+=beat;index+=1
-for i,at in enumerate(np.arange(184,202,.83)):
+for i,at in enumerate(np.arange(88,96,.83)):
     note(float(at),3,[77,81,84,86,84,81,79,77][i%8],.023,'bell',(-1)**i*.45)
-for midi in [53,60,65,69,74]: note(233,7,midi,.026,'strings',(midi-63)/40)
+for midi in [53,60,65,69,74]: note(114,6,midi,.026,'strings',(midi-63)/40)
 
 # Original synthetic room response, not a third-party impulse or sampled hall.
 ir_length=int(2.8*SR)

@@ -19,7 +19,7 @@ test('both directions are used and all shot entrances fit the scroll interval',(
  for(const shot of shots) assert.ok(shot.start>=0&&shot.start+.16<=1);
 });
 test('music is bundled and not requested before a user activates it',()=>{
- assert.ok(fs.statSync(path.join(root,'dist/assets/bharat-score.mp3')).size>100000);
- assert.match(html,/<audio id="score" preload="none" data-src="assets\/bharat-score.mp3"/);
+ assert.ok(fs.statSync(path.join(root,'dist/assets/bharat-score-120.mp3')).size>100000);
+ assert.match(html,/<audio id="score" preload="none" data-src="assets\/bharat-score-120.mp3"/);
  assert.ok(!html.includes('<audio id="score" src='));
 });

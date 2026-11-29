@@ -7,16 +7,19 @@
   const stages = scenes.filter((scene) => scene.querySelector('.scene-stage'));
   const dialogs = [...document.querySelectorAll('dialog')];
   const autoButton = $('#autoscroll');
+  const watchButton = $('#watch-story');
   const soundButton = $('#sound');
   const fullscreenButton = $('#fullscreen');
   const motionInput = $('#reduce-motion');
   const volumeInput = $('#volume');
   const score = $('#score');
+  const elapsedTime = $('.elapsed-time');
+  const progressBar = $('#progress');
   let cinema = null;
   const mediaMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = mediaMotion.matches;
   let metrics = [], pending = false, activeId = '', playing = false;
-  let autoFrame = 0, previousTime = 0, autoPosition = 0, hasPlayed = false, filmTime = 0;
+  let autoFrame = 0, previousTime = null, hasPlayed = false, filmTime = 0;
   let timeline = [];
   let readingPosition = {id:'prologue',fraction:0};
   const assetURL = (path) => window.BharatAssets?.[path] || path;
@@ -25,7 +28,10 @@
   let audio = null, soundEnabled = false, audioBusy = false, lastDawnProgress = 0;
   let musicWanted = false, musicRequest = 0;
   const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
-  const ramp = (v, start, end) => clamp((v - start) / (end - start));
+  const ramp = (v, start, end) => {
+    const fraction = clamp((v - start) / (end - start));
+    return fraction * fraction * (3 - 2 * fraction);
+  };
   let noticeTimer;
   const announce = (text) => {
     const node = $('#announcement');
@@ -49,9 +55,11 @@
   function render() {
     pending = false;
     const y = window.scrollY, height = innerHeight;
-    const total = Math.max(1, document.documentElement.scrollHeight - height);
-    $('#progress').style.transform = `scaleX(${clamp(y / total)})`;
-    if (timeline.length) $('.elapsed-time').textContent = `${clock(y >= total - 1 ? timeline.at(-1).to : BharatTimeline.timeAt(timeline,y))} / ${clock(timeline.at(-1).to)}`;
+    const final = timeline.at(-1);
+    const time = playing ? filmTime : (y >= final.end - 1 ? final.to : BharatTimeline.timeAt(timeline,y));
+    progressBar.style.transform = `scaleX(${clamp(time / final.to)})`;
+    const elapsedLabel = `${clock(time)} / ${clock(final.to)}`;
+    if (elapsedTime.textContent !== elapsedLabel) elapsedTime.textContent = elapsedLabel;
     let current = metrics[0];
     for (const item of metrics) if (y + height * .32 >= item.top) current = item;
     if (current && current.scene.id !== activeId) {
@@ -125,32 +133,37 @@
   }
   function schedule() { if (!pending) { pending = true; requestAnimationFrame(render); } }
 
+  function updateWatchButton() {
+    const label = playing ? (soundEnabled ? 'Pause film' : 'Enable music') : (hasPlayed ? 'Resume film' : 'Play film');
+    watchButton.innerHTML = `${label} <span>${timeline.at(-1).to / 60} min</span>`;
+  }
+
   function setPlaying(value, reason = '') {
     cancelAnimationFrame(autoFrame);
     playing = value;
     if (!playing) stopMusic();
     else if(soundEnabled) { startMusic().catch(()=>announce('Music could not resume. Tap Music to retry.')); if(audio) audio.master.gain.setTargetAtTime(volume()*.15,audio.context.currentTime,.15); }
     autoButton.setAttribute('aria-pressed', String(playing));
-    $('#watch-story').setAttribute('aria-pressed',String(playing));
-    $('#watch-story').innerHTML = `${playing ? 'Pause film' : hasPlayed ? 'Resume film' : 'Play with music'} <span>4 min</span>`;
+    updateWatchButton();
     autoButton.querySelector('span').textContent = playing ? 'Pause' : hasPlayed ? 'Resume' : 'Play';
     autoButton.querySelector('svg').innerHTML = playing ? '<path d="M7 4v12M13 4v12" fill="none" stroke-width="2"/>' : '<path d="m7 4 9 6-9 6z"/>';
     if (playing) {
-      hasPlayed = true; previousTime = 0; autoPosition = scrollY; filmTime = BharatTimeline.timeAt(timeline,scrollY);
+      hasPlayed = true; previousTime = null; filmTime = BharatTimeline.timeAt(timeline,scrollY);
       autoFrame = requestAnimationFrame(autoStep);
       announce('Auto-scroll started. Use Pause or scroll to pause.');
     } else if (reason) announce(reason);
   }
   function autoStep(time) {
     if (!playing || reduced || document.hidden || dialogs.some((dialog) => dialog.open)) { setPlaying(false); return; }
-    const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
+    const elapsed = previousTime === null ? 0 : time - previousTime;
+    // Keep real time during normal rendering. Recover gently from a suspended frame.
+    if (elapsed > 250) { previousTime = time; autoFrame = requestAnimationFrame(autoStep); return; }
     previousTime = time;
     filmTime = Math.min(timeline.at(-1).to, filmTime + elapsed / 1000);
     if(soundEnabled && !score.paused && score.readyState>1 && Math.abs(score.currentTime-filmTime)>1.2) score.currentTime=filmTime;
-    autoPosition = BharatTimeline.positionAt(timeline, filmTime);
+    const autoPosition = BharatTimeline.positionAt(timeline, filmTime);
     window.scrollTo({ top: autoPosition, behavior: 'instant' });
-    const end = document.documentElement.scrollHeight - innerHeight;
-    if (filmTime >= timeline.at(-1).to) { window.scrollTo({top:end,behavior:'instant'}); schedule(); setPlaying(false, 'You have reached the invitation.'); return; }
+    if (filmTime >= timeline.at(-1).to) { schedule(); setPlaying(false, 'You have reached the invitation.'); return; }
     autoFrame = requestAnimationFrame(autoStep);
   }
   autoButton.addEventListener('click', () => {
@@ -160,7 +173,10 @@
     }
     setPlaying(!playing, playing ? 'Auto-scroll paused.' : '');
   });
-  $('#watch-story').addEventListener('click', () => { if(!playing && !soundEnabled) soundButton.click(); autoButton.click(); });
+  watchButton.addEventListener('click', () => {
+    if (playing && !soundEnabled) soundButton.click();
+    else autoButton.click();
+  });
   const pauseFromInput = () => { if (playing) setPlaying(false, 'Auto-scroll paused.'); };
   addEventListener('wheel', pauseFromInput, { passive: true });
   addEventListener('touchmove', pauseFromInput, { passive: true });
@@ -169,7 +185,7 @@
     // Let controls own their keys: Space will dispatch a native button click on keyup.
     if (event.defaultPrevented || event.target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="slider"], [role="spinbutton"], [role="textbox"], [role="combobox"]')) return;
     if (event.key === ' ' && event.target?.closest('button, [role="button"]')) return;
-    if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)) pauseFromInput();
+    if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End','Tab',' '].includes(event.key)) pauseFromInput();
   });
 
   function applyMotion(value) {
@@ -178,9 +194,9 @@
     root.classList.toggle('reduced-motion', reduced);
     motionInput.checked = reduced;
     autoButton.disabled = reduced;
-    $('#watch-story').disabled = reduced;
+    watchButton.disabled = reduced;
     autoButton.title = reduced ? 'Auto-scroll is disabled while reduced motion is enabled' : 'Play or pause automatic scrolling';
-    if (reduced) setPlaying(false);
+    if (reduced && playing) setPlaying(false);
     // Remove inline animation state so switching modes never strands faded text.
     stages.forEach((scene) => scene.querySelectorAll('[style]').forEach((node) => ['transform','opacity','filter','stroke-dashoffset','--base-alpha','--cinema-alpha'].forEach((property) => node.style.removeProperty(property))));
     cinema?.setReduced(reduced);
@@ -308,6 +324,7 @@
     if (audio) audio.master.gain.setTargetAtTime(0,audio.context.currentTime,.08);
   }
   function soundState() {
+    updateWatchButton();
     soundButton.setAttribute('aria-pressed',String(soundEnabled));
     soundButton.querySelector('span').textContent=soundEnabled ? 'Music on' : 'Music off';
     soundButton.querySelector('svg').innerHTML=soundEnabled ? '<path d="m9 4-4 4H2v4h3l4 4zM13 7q4 3 0 6M15 4q7 6 0 12"/>' : '<path d="m9 4-4 4H2v4h3l4 4zM13 7l5 6m0-6-5 6"/>';
@@ -388,6 +405,8 @@
   cinema=window.BharatCinema?.create(scenes) || null;
   document.body.classList.add('enhanced');
   applyMotion(reduced);
+  const freshStart = !performance.getEntriesByType('navigation').some(entry => entry.type === 'back_forward');
+  if (freshStart && !reduced && !document.hidden && !location.hash && scrollY < 2) setPlaying(true);
   document.fonts.ready.then(measure);
   addEventListener('load', measure, { once: true });
 })();

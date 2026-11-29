@@ -17,8 +17,8 @@ window.BharatCinema = {
       frames.forEach((frame,index) => {
         const start = Number(frame.dataset.start);
         const direction = frame.dataset.direction === 'left' ? -1 : 1;
-        tl.set(frame,{xPercent:direction*106,x:0,rotation:direction*1.2,opacity:0},0);
-        tl.fromTo(frame,{xPercent:direction*106,x:0,rotation:direction*1.2,opacity:0},{xPercent:0,rotation:0,opacity:1,duration:.16,ease:'power3.inOut',immediateRender:false},start);
+        tl.set(frame,{xPercent:direction*24,x:0,rotation:direction*.65,opacity:0},0);
+        tl.fromTo(frame,{xPercent:direction*24,x:0,rotation:direction*.65,opacity:0},{xPercent:0,rotation:0,opacity:1,duration:.16,ease:'sine.inOut',immediateRender:false},start);
         tl.fromTo(frame.querySelector('picture'),{scale:1.065,xPercent:direction*2},{scale:1.015,xPercent:-direction*1,duration:Math.max(.2,1-start),ease:'none',immediateRender:false},start);
         tl.set(frame.querySelector('figcaption'),{y:18,opacity:0},0);
         // Let the picture arrive first; words resolve after its movement settles.
