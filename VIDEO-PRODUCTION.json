@@ -1,0 +1,48 @@
+{
+  "release": "4.6.0",
+  "guided_duration_seconds": 120,
+  "shots": [
+    {
+      "id": "01",
+      "title": "Delhi opening",
+      "scene": "prologue",
+      "status": "integrated",
+      "web_source": "assets/delhi-opening-motion.mp4"
+    },
+    {
+      "id": "02",
+      "title": "1857 rider",
+      "scene": "spark",
+      "status": "integrated",
+      "web_source": "assets/rider-1857-motion.mp4"
+    },
+    {
+      "id": "03",
+      "title": "Swadeshi cotton",
+      "scene": "threads",
+      "status": "pending_export",
+      "web_source": null
+    },
+    {
+      "id": "04",
+      "title": "Partition station",
+      "scene": "dawn",
+      "status": "pending_export",
+      "web_source": null
+    },
+    {
+      "id": "05",
+      "title": "Independence dawn",
+      "scene": "dawn",
+      "status": "pending_export",
+      "web_source": null
+    },
+    {
+      "id": "06",
+      "title": "Backstage curtain",
+      "scene": "invitation",
+      "status": "pending_export",
+      "web_source": null
+    }
+  ]
+}

@@ -1,5 +1,23 @@
 # Bharat — a story still being written
 
+## Playback defaults and compact reading — 29 November 2026
+
+Auto-scroll is on for fresh story visits. It yields during manual scrolling and resumes when the viewport settles. Readers can pause explicitly or use reduced motion for a static layout. Event and chapter panels pause the story while open. Music is attempted automatically where browser policy allows it. A trusted tap starts it if the browser requires one. An explicit mute choice persists across visits.
+
+On compact screens, the 1942 text fades before the press caption enters, the 1947 ink aperture leaves the engraving visible, and the republic document gets time to read before the desk illustration. The second field illustration remains in reduced-motion reading. The control dock and dialogs fit narrow portrait and short landscape layouts. The 120-second cut adds Sabarmati Ashram and Dandi, Sriharikota, and a direct connection from the story to Annual Day in Dichaon Kalan.
+
+## Salt March framing and pacing — 29 November 2026
+
+In portrait viewports up to 900px, Gandhi’s face anchors the center of the 1930 engraving. The editorial copy sits above the figure, with extra clearance on short phones. The large decorative year yields to the year in the copy. Wide layouts retain their horizontal composition.
+
+Hold the procession through 54% of the pinned section. Use one full-stage dissolve to the salt detail over the next 27%, then hold it through the exit. The second procession remains in reduced-motion reading. The chapter still lasts 12 seconds within the 120-second guided film.
+
+## Delhi opening footage — 29 November 2026
+
+The finished Delhi opening clip can dissolve over the existing layered engraving during guided playback. The viewport is filled on portrait phones and feathered into the existing artwork on wider screens. Existing HTML typography and event access stay above the footage. The reel plays silently, once per visit to the scene. The scene cue also supports a matching illustration when video is unavailable, reduced motion is selected or data saving is enabled.
+
+The Delhi opening and 1857 rider are available. Swadeshi, the two 1947 clips and the closing curtain retain their original illustrations and scroll motion until their generated footage is available. The guided edit still lasts 120 seconds.
+
 ## 1857 rider transition — 29 November 2026
 
 The 1857 chapter opens on the three figures and gives the context copy its own beat. At 44–69% of the pinned scene, one full-stage dissolve brings in the rider. Keep her on screen through the handoff to Swadeshi. The empty doorway is available in static reading. The rider’s portrait fills the phone composition and feathers into the indigo field on wider screens. Its caption stays separate from the artwork.
@@ -11,6 +29,33 @@ Guided playback can use the silent local clip once, with no loop. Its first fram
 A fresh visit starts the film silently. Pause is immediately available in the floating dock, and the hero offers Enable music. Manual navigation and backgrounding stop playback. Chapter links land in manual mode, and reduced motion opens into static reading. The ten scene budgets are 8, 14, 10, 12, 8, 20, 15, 10, 10 and 13 seconds.
 
 The opening text is readable immediately and settles over less than a second. Alternating picture entrances move about a quarter of the stage width while fading in; the underlying ink artwork stays visible. Scroll velocity carries through chapter boundaries and eases to a stop at the invitation. The recomposed 120-second score keeps the sparse 1947 passage before dawn. Existing still artwork and layered motion supply every chapter while separate video production continues.
+
+## Softer controls — 29 November 2026
+
+The user explicitly requested gentler corners and a friendlier footer. This supersedes the earlier square-control direction. Keep artwork, print texture, four font families and palette. Use a compact floating 64px playback bar (60px on phones, 56px in short landscape), 32px outer radius, 44px minimum button targets, quiet rounded button states and an inset progress line. The dock sits 12px from the phone edges/bottom with safe-area protection, rather than spanning edge to edge. Desktop maximum width 720px. Native fullscreen remains icon-only with an accessible label. Initial automatic playback label is now Play; Pause and Resume remain explicit. Music and chapter controls retain their names.
+
+Event and chapter panels use a 24px radius, circular close controls, 14px chapter rows and quieter separators. Hero play, event shortcut and invitation actions use pill outlines. Backgrounds stay opaque ink, without an added blur layer or new motion loop. Active playback uses ivory/ink, active music saffron; labels remain the state signal. Focus rings and reduced motion stay available. dist/comfort.css is loaded last and bundled by the portable builder. The visual direction board shows the revised control treatment.
+
+
+## Confirmed invitation content — 29 November 2026
+
+The organiser supplied school identity, 5 December at 10 a.m., VIP guest Neelam Krishan Pahalwan, and RSVP groups: staff, SMC members and students. Use the Directorate of Education’s spelling: Government Co-ed Sarvodaya Vidyalaya, Dichaon Kalan (school ID 1822262). Venue is the school campus, Dichaon Kalan, New Delhi; the map links to the directory coordinates 28.636830, 76.992778. The Assembly directory verifies Neelam Pahalwan as MLA for Najafgarh; the display name preserves the organiser’s supplied Krishan. Date year was not supplied and is not invented. The performance schedule is the only event placeholder retained. Food information is removed. RSVP names identify the groups supplied by the organiser; no unprovided phone, email or submission service is invented.
+
+The event dialog and epilogue agree. Replace evening-specific language with a daytime celebration, replace obsolete all-details-unconfirmed text, retain the existing indigo/ivory type hierarchy, and provide a 44px map link without loading an embedded map. Release 4.1.1 passes 21 checks; event dialog inspected at 390×844 and 320×568 with no horizontal overflow. At 320px it scrolls and keeps its 44px close control. Canonical source and generated portable edition are rebuilt together.
+
+School source: https://edudel.nic.in/mis/eis/frmSchoolList.aspx?type=8v6AC39%2Fz0ySjVIkvfDJzvxkdDvmSsz7pgALKMjL3UI%3D
+MLA source: https://delhiassembly.delhi.gov.in/sites/default/files/2026-09/list_of_member.pdf
+
+
+## Original video and remaining shots — 29 November 2026
+
+The opening and rider play in guided mode. Swadeshi, Partition, independence dawn and the closing curtain retain illustrated motion while their footage is pending. [Shot briefs](VIDEO-PLAN.md), the [visual shot board](dist/design/video-storyboard.html) and the [playback architecture](VIDEO-ARCHITECTURE.md) describe the remaining work.
+
+## Phone reliability and landscape composition — 29 November 2026
+
+Version 4.1 adds a compact wide composition for landscape phone viewports below 500px tall. The previous 540–570px stage minimum clipped the opening actions behind the fixed controls. A viewport-height stage, 60px masthead, 52px control strip plus safe-area inset, smaller editorial type and quieter secondary ornament keep each reading beat above controls. Additional compression below 360px height preserves 44px touch actions. The portrait identity and reduced-motion reading layout remain unchanged. Source: dist/landscape.css, loaded after scene-camera.css and included in the generated portable edition.
+
+Artwork error handling now survives the fallback retry, and delayed audio requests respect a later pause or hidden tab. Keyboard Space on a button performs one native click rather than pause-then-restart; text and range controls retain editing keys. These are playback corrections, not extra decorative motion. The portable builder sorts asset keys for reproducible output. Browser dimensions and measured control clearance are recorded in QA.md; physical device and audio-listening limits remain.
 
 Proposed identity, 26 November 2026. Local Annual Day invitation prototype; school name, date, venue, programme, meals and RSVP details are unconfirmed. The title is a creative proposal. No school emblem or institutional affiliation is implied.
 
@@ -39,7 +84,7 @@ Text is backed by a dark scrim on busy imagery. Measured contrast: Paper/Ink 14.
 
 ## Composition
 
-Edge-to-edge scenes; asymmetrical title at left and architecture at right. Desktop 7vw gutters, 36rem maximum narrative measure. Mobile 24px gutters, art deliberately cropped toward the subject, text on a strong ink scrim. Spacing: 4/8/12/16/24/32/48/64/96px. No card grid, no rounded page frame, no central control dock. Buttons minimum 44px hit area; unobtrusive text controls on a small ink background. Hairlines only for chapter navigation and actual programme rows. Dialog 42rem max width, mobile full width with 16px outer margin. Focus ring saffron on ink, ink on paper.
+Edge-to-edge scenes; asymmetrical title at left and architecture at right. Desktop 7vw gutters, 36rem maximum narrative measure. Mobile 24px gutters, art deliberately cropped toward the subject, text on a strong ink scrim. Spacing: 4/8/12/16/24/32/48/64/96px. No card grid or rounded page frame. The compact floating playback bar now uses a soft rounded outline at the user’s request. Buttons minimum 44px hit area; unobtrusive text controls on a small ink background. Hairlines only for chapter navigation and actual programme rows. Dialog 42rem max width, mobile full width with 16px outer margin. Focus ring saffron on ink, ink on paper.
 
 ## Artwork and provenance
 

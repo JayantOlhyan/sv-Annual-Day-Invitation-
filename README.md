@@ -12,7 +12,7 @@ For development, run `npm start` in this folder and open http://localhost:4174/.
 
 `dist/index.html` is the preferred edition for hosting: it loads only the opening and nearby art, uses 800–900px mobile derivatives through responsive pictures, serves compressed local fonts, and defers later chapters. Desktop browsers use the larger artwork. Do not host the single portable file if minimum initial transfer is the priority.
 
-The two-minute film starts silently on a fresh visit. Pause and Resume preserve position. Manual scrolling, opening a dialog, jumping to a chapter, and hiding the tab pause playback. Event details are always accessible. Enable music brings in the original score and quieter effects with volume in Chapters. Reduced motion switches to static illustrated reading. Fullscreen is available on supporting browsers.
+The two-minute film starts automatically on a fresh visit. It yields during swipes and resumes after scrolling settles. Dialogs pause the film until they close. Music starts automatically when permitted, or on the first tap when the browser requires one. The sound control keeps an explicit mute preference. Reduced motion opens the static illustrated story. Event details remain accessible from the header.
 
 ## Story and files
 
@@ -23,7 +23,7 @@ The two-minute film starts silently on a fresh visit. Pause and Resume preserve 
 - `dist/timeline.js`: shared, tested playback mapping between time and scroll position.
 - `DESIGN.md`, `dist/design/brand-board.html`, `ASSETS.md`, `QA.md`: decisions, board, provenance and verification.
 
-Run `npm run check` for JavaScript syntax, thirteen playback/artwork/audio/camera tests and asset/anchor checks. Run `npm run build` to refresh the portable file after editing canonical source. The build uses only standard Python libraries. Responsive image and font derivatives are already bundled; no image/font tools are needed to run or build the site.
+Run `npm run check` for JavaScript syntax, twenty-three playback, artwork, audio and camera tests and asset/anchor checks. Run `npm run build` to refresh the portable file after editing canonical source. The build uses only standard Python libraries and produces reproducible output. Responsive image and font derivatives are already bundled; no image/font tools are needed to run or build the site.
 
 ## Before official use
 
@@ -36,7 +36,7 @@ Real iOS/Android/WhatsApp testing, actual low-bandwidth performance and successf
 
 `dist/cinema.js` uses vendored GSAP timelines to bring twelve new illustrations from alternating sides without replacing native scrolling. `dist/cinema.css` defines the layered images, era typography and static reduced-motion galleries. `cinema-scenes.json` records the shot placements; `cinema-artwork.json` contains every new image prompt and original path. `music-source/compose_score.py` reproduces the original score (NumPy/SciPy needed only to re-render audio, never to run the site). `dist/design/artwork-gallery.html` shows all twelve additions.
 
-Four type families have specific roles: Cormorant Garamond narrative/display, Archivo Black protest print, Caveat handwritten captions, DM Sans interface. Music is not fetched before activation in the split source. The portable file intentionally embeds everything and is larger; use the split source for eventual hosting.
+Four type families have specific roles: Cormorant Garamond narrative/display, Archivo Black protest print, Caveat handwritten captions, DM Sans interface. The split source requests the score when guided playback starts and honours saved mute preferences. The portable file intentionally embeds everything and is larger; use the split source for eventual hosting.
 
 ## Scenic depth refinement
 
@@ -47,3 +47,9 @@ Editorial pass v3.2 separates narration, illustration and handwritten caption be
 ## Layered theatre edition v4
 
 The opening now uses a separate engraved sky plate and transparent gateway, with independent camera tracks. The cleaned 1857 foreground moves independently from its architecture. A deterministic organic ink aperture replaces the sliding panels at midnight. `dist/scene-camera.js` contains original camera keyframes, capability tiers and aperture geometry; `dist/scene-camera.css` composes the layers. Fine-pointer depth is bounded; touch/data-saving/low-memory uses less movement; reduced motion stays still. No new runtime library was introduced. The original hero remains visible until both new planes load. Layer prompts/provenance: camera-artwork-v4.json. Full real-device testing remains outstanding.
+
+## Phone reliability and video production preparation v4.1
+
+`dist/landscape.css` composes short landscape phones without clipping the opening controls. Audio respects delayed pause/background intent, keyboard Space toggles playback correctly, and artwork fallback records repeated failure. The generated portable edition includes these fixes.
+
+The Delhi opening and 1857 rider use silent video cues. Four scenes retain illustrated motion while their exports are pending. The [shot board](dist/design/video-storyboard.html), [shot briefs](VIDEO-PLAN.md), and [playback architecture](VIDEO-ARCHITECTURE.md) document the direction and safeguards.

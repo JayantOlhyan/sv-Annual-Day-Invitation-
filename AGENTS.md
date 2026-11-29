@@ -6,7 +6,7 @@ Keep phone-first layouts, native scrolling, immediate event access, reduced moti
 
 Run npm run check after changes. Inspect the actual phone render before claiming responsive quality. Guided film timing is defined by data-duration on the ten scenes and totals 120 seconds; update timeline tests and documents if the sequence changes. Do not claim 100% mobile optimization without real-device and measured network/performance evidence.
 
-GSAP 3.15.1 is vendored in dist/vendor; preserve its notices. The 120-second original score and all twenty artworks are local. Keep music opt-in, playback synchronized, and reduced-motion artwork available. Do not hand-edit the generated portable file.
+GSAP 3.15.1 is vendored in dist/vendor; preserve its notices. The 120-second original score and all twenty artworks are local. Keep playback synchronized, reduced-motion artwork available, and music muted when the reader has explicitly chosen mute. Default music playback follows browser autoplay policy. Do not hand-edit the generated portable file.
 
 Scenic environments live in dist/stagecraft.js/css. Motion shares the cinema scroll clock; no independent loop. Keep vector details decorative and hidden from assistive technology. Update the cache key in index.html when changing runtime files; the portable builder strips these keys before inlining.
 

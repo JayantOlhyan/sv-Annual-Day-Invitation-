@@ -1,5 +1,24 @@
 # Cinematic scored edition — verification
 
+## Release 4.6.0
+
+- All 23 automated checks and local reference validation pass. The portable build is 8.87 MiB.
+- Browser checks cover 320×568, 390×844, 430×932, 667×320 and 835×910. The playback dock and dialogs fit, with a scrollable panel on short screens. The 1942 copy clears before the caption and the 1947 aperture preserves the illustration.
+- Guided playback, audio allowed on load, audio requiring a tap, swipe recovery, pause, saved mute and reduced motion passed browser checks. These grid sizes and policy simulations are desktop-browser checks.
+- The Delhi opening and 1857 rider ship as silent web encodes. Four generated exports remain pending. Physical iOS, Android and WhatsApp browser checks, weak-network measurements and speaker/headphone listening remain open.
+
+## Phone reliability and video preparation v4.1 — 29 November 2026
+
+**Automated verification:** all 21 tests, JavaScript syntax and local asset/anchor checks pass. Eight added regression tests exercise deferred play after pause/hidden tab, intentional versus genuine playback failures, image retry exhaustion, native button Space and editing/page-scroll keys. The portable build completes at approximately 9.46 MiB. Two consecutive builds were byte-identical after sorting the asset registry; final source is rebuilt after the keyboard change.
+
+**Landscape check:** observed the old 540–570px stage minimum clipping opening actions on an 844×390 phone viewport. New stage is 390px; action bottom 297.11px versus control top 338px, no horizontal overflow. On 667×320, action bottom 237.42px versus controls top 268px, no overflow. Both actual browser compositions were inspected. The 1947 reading beat at 844×390 remained above controls, with full independence/Partition wording and “We remember both.” Event details opened correctly. These are desktop-browser viewport checks, not physical phone certification.
+
+**Portrait playback:** at 390×844, music activation, pause and event-dialog pause were exercised. A continuous scored run reached 4:00 / 4:00, audio 239.96s, paused=true, guided playback=false, end distance 0, no pending images and no failed images. No captured console entries. The keyboard refinement was then loaded and tested: Space started playback and a second Space paused it exactly once. Reduced motion disabled guided playback, hid the aperture and displayed the complete 1947 narrative without horizontal overflow. The motion preference was returned to its initial setting after review. Audio listening on physical speakers/headphones remains outstanding.
+
+**Production board:** six-shot storyboard inspected at desktop and 390px. Local fonts loaded, no horizontal overflow, original still references are explicitly labeled, prompt anchors and expandable brief work. Architecture and transition graphs document separate displacement → original ink aperture → dawn shots. New video timing must respect the different full-section and visual progress spans. Docs: VIDEO-PLAN.md and VIDEO-ARCHITECTURE.md.
+
+Official school facts, editorial approval, physical iOS/Android/WhatsApp checks, slow-network measurement, screen-reader review and listening/mix approval remain outstanding. No deployment occurred.
+
 27 November 2026. Local prototype; nothing published.
 
 ## Automated checks
