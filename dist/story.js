@@ -133,7 +133,7 @@
     autoButton.setAttribute('aria-pressed', String(playing));
     $('#watch-story').setAttribute('aria-pressed',String(playing));
     $('#watch-story').innerHTML = `${playing ? 'Pause film' : hasPlayed ? 'Resume film' : 'Play with music'} <span>4 min</span>`;
-    autoButton.querySelector('span').textContent = playing ? 'Pause' : hasPlayed ? 'Resume' : 'Auto-scroll';
+    autoButton.querySelector('span').textContent = playing ? 'Pause' : hasPlayed ? 'Resume' : 'Play';
     autoButton.querySelector('svg').innerHTML = playing ? '<path d="M7 4v12M13 4v12" fill="none" stroke-width="2"/>' : '<path d="m7 4 9 6-9 6z"/>';
     if (playing) {
       hasPlayed = true; previousTime = 0; autoPosition = scrollY; filmTime = BharatTimeline.timeAt(timeline,scrollY);

@@ -24,7 +24,7 @@ def inline_css(css):
         path=next((x for x in match.groups() if x),'')
         return match[0] if path.startswith('data:') else 'url("'+data_url(path)+'")'
     return re.sub(r'''url\((?:'([^']*)'|"([^"]*)"|([^)]*))\)''',replace,css)
-for name in ['styles.css','mobile.css','cinema.css','stagecraft.css','scene-camera.css','landscape.css']:
+for name in ['styles.css','mobile.css','cinema.css','stagecraft.css','scene-camera.css','landscape.css','comfort.css']:
     html=html.replace(f'<link rel="stylesheet" href="{name}">','<style>'+inline_css((root/name).read_text())+'</style>')
 for name in ['vendor/gsap.min.js','timeline.js','stagecraft.js','scene-camera.js','cinema.js','story.js']: html=html.replace(f'<script src="{name}" defer></script>','')
 html=re.sub(r'(?<!data-)(src|srcset)="(assets/[^"]+)"',lambda m:m[1]+'="'+data_url(mobile_path(m[2]))+'"',html)

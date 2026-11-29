@@ -1,0 +1,63 @@
+/* A quieter touch layer around the original printed story. */
+:root{--control-radius:999px;--panel-radius:24px}
+.mobile-edition .story-controls{
+ inset:auto auto max(12px,env(safe-area-inset-bottom)) 50%;
+ transform:translateX(-50%);width:min(720px,calc(100% - 32px));
+ height:64px;padding:8px 12px;gap:8px;border:1px solid #9db6b62e;
+ border-radius:32px;background:#132630;box-shadow:0 8px 28px #07131c5c;
+}
+.mobile-edition .story-controls .playback{gap:4px;flex-shrink:0}
+.mobile-edition .story-controls button{
+ border-radius:var(--control-radius);min-height:44px;padding:0 12px;
+ gap:8px;font-size:13px;white-space:nowrap;
+ transition:background-color .18s ease,color .18s ease;
+}
+.mobile-edition .story-controls button:hover{background:#f1ead80d;color:var(--paper)}
+.mobile-edition .story-controls button:active{background:#f1ead81a}
+.mobile-edition .story-controls #autoscroll[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.mobile-edition .story-controls #sound[aria-pressed="true"]{background:#e8aa611a;color:var(--saffron)}
+.mobile-edition .story-controls button:disabled{opacity:.55}
+.mobile-edition .story-controls .chapter-toggle{margin-left:auto;gap:8px!important}
+.mobile-edition .chapter-word{padding-left:0}
+.mobile-edition .chapter-toggle svg{margin-left:0}
+.mobile-edition .current-year{min-width:0;padding-right:12px;font-size:11px;border-color:#9db6b626}
+.mobile-edition .story-controls .fullscreen{margin-left:0;min-width:44px;width:44px;padding:0;background:#f1ead808}
+.mobile-edition .elapsed-time{margin-left:0;font-size:11px;white-space:nowrap}
+.story-controls .progress-track{inset:auto 26px 4px;height:2px;border-radius:999px;overflow:hidden;background:#9db6b61c}
+.story-controls .progress-track>div{border-radius:999px}
+.mobile-edition .details-link{border-radius:var(--control-radius);padding:0 15px;background:#f1ead80b;gap:10px}
+.mobile-edition .details-link:hover{background:#f1ead814}
+.mobile-edition .watch-story{border-radius:var(--control-radius);border-color:#e8aa614d;background:#f1ead808}
+.mobile-edition .watch-story:hover{background:#e8aa6117}
+.invitation-button{border-radius:var(--control-radius);padding-inline:28px}
+dialog{border-radius:var(--panel-radius);border-color:#9db6b633;box-shadow:0 16px 60px #0007;scrollbar-width:thin;scrollbar-color:#9db6b64d transparent}
+.dialog-top{border-radius:23px 23px 0 0;border-bottom-color:#9db6b61c}
+.dialog-top .close-dialog{border-radius:50%;background:#f1ead808}
+.dialog-top .close-dialog:hover{background:#f1ead814;color:var(--paper)}
+.event-list>div{border-bottom-color:#9db6b61c}
+.chapter-list{display:grid;gap:4px}
+.chapter-list a{padding:12px 14px;border:0;border-radius:14px;background:#f1ead804;transition:background-color .18s ease}
+.chapter-list a:hover,.chapter-list a[aria-current="location"]{background:#f1ead80d}
+.chapter-list a:active{background:#f1ead817}
+.text-action{border:0;border-radius:var(--control-radius);padding:10px 18px;background:#f1ead80b}
+.text-action:hover{background:#f1ead814;color:var(--paper)}
+.sr-only.visible-notice{border-radius:18px}
+.venue-map{border-radius:8px}
+@media(max-width:700px){
+ .mobile-edition .story-controls{width:calc(100% - 24px);height:60px;padding:7px 6px;gap:2px}
+ .mobile-edition .story-controls button{padding-inline:9px;font-size:12px;gap:6px}
+ .mobile-edition .story-controls .playback{gap:2px}
+ .mobile-edition .story-controls .chapter-toggle{margin-left:auto;gap:6px!important}
+ .mobile-edition .story-controls .current-year,.mobile-edition .elapsed-time{display:none}
+ .mobile-edition .details-link{padding-inline:12px}
+ .chapter-list a{padding-inline:10px}
+}
+@media(max-width:360px){
+ .mobile-edition .story-controls button{padding-inline:6px;font-size:11px}
+ .mobile-edition .story-controls .playback svg{width:16px}
+ .mobile-edition .story-controls .chapter-toggle{margin-left:0}
+ .mobile-edition .story-controls .chapter-toggle svg{width:16px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ html:not(.reduced-motion) .mobile-edition .story-controls{height:56px;bottom:max(8px,env(safe-area-inset-bottom));padding:5px 8px;gap:6px}
+}
