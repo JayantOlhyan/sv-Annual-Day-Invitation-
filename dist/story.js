@@ -23,6 +23,7 @@
   const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
   const styleNodes = new Map();
   let audio = null, soundEnabled = false, audioBusy = false, lastDawnProgress = 0;
+  let musicWanted = false, musicRequest = 0;
   const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
   const ramp = (v, start, end) => clamp((v - start) / (end - start));
   let noticeTimer;
@@ -127,7 +128,7 @@
   function setPlaying(value, reason = '') {
     cancelAnimationFrame(autoFrame);
     playing = value;
-    if (!playing) { score.pause(); if(audio) audio.master.gain.setTargetAtTime(0,audio.context.currentTime,.08); }
+    if (!playing) stopMusic();
     else if(soundEnabled) { startMusic().catch(()=>announce('Music could not resume. Tap Music to retry.')); if(audio) audio.master.gain.setTargetAtTime(volume()*.15,audio.context.currentTime,.15); }
     autoButton.setAttribute('aria-pressed', String(playing));
     $('#watch-story').setAttribute('aria-pressed',String(playing));
@@ -165,6 +166,9 @@
   addEventListener('touchmove', pauseFromInput, { passive: true });
   $('#story').addEventListener('pointerdown', (event) => { if (!event.target.closest('#watch-story')) pauseFromInput(); }, { passive: true });
   addEventListener('keydown', (event) => {
+    // Let controls own their keys: Space will dispatch a native button click on keyup.
+    if (event.defaultPrevented || event.target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="slider"], [role="spinbutton"], [role="textbox"], [role="combobox"]')) return;
+    if (event.key === ' ' && event.target?.closest('button, [role="button"]')) return;
     if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)) pauseFromInput();
   });
 
@@ -276,6 +280,8 @@
   score.addEventListener('pause', () => { score.dataset.state='paused'; });
   score.addEventListener('error', () => { score.dataset.state='error';score.dataset.error=String(score.error?.code||'unknown'); });
   function startMusic() {
+    const request = ++musicRequest;
+    musicWanted = true;
     if (!score.hasAttribute('src')) {
       score.addEventListener('loadedmetadata', () => {
         score.dataset.duration=String(score.duration);
@@ -287,7 +293,19 @@
     score.volume=volume();
     const position=timeline.length ? BharatTimeline.timeAt(timeline,scrollY) : 0;
     try { if(Math.abs(score.currentTime-position)>.3) score.currentTime=position; } catch {}
-    return score.play();
+    return score.play().then(() => {
+      // A slow first play can settle after Pause, navigation, or a hidden tab.
+      if (!musicWanted || document.hidden) score.pause();
+    }).catch((error) => {
+      // pause() normally aborts an outstanding play(); that is not a playback error.
+      if (request === musicRequest && musicWanted && !document.hidden) throw error;
+    });
+  }
+  function stopMusic() {
+    musicWanted = false;
+    musicRequest++;
+    score.pause();
+    if (audio) audio.master.gain.setTargetAtTime(0,audio.context.currentTime,.08);
   }
   function soundState() {
     soundButton.setAttribute('aria-pressed',String(soundEnabled));
@@ -304,20 +322,21 @@
         const music=startMusic();
         await Promise.all([audio.context.resume(),music]);
         soundEnabled=true;
-        audio.master.gain.setTargetAtTime(volume()*.15,audio.context.currentTime,.15);
-        setSoundScene(activeId);
+        audio.master.gain.setTargetAtTime(musicWanted && !document.hidden ? volume()*.15 : 0,audio.context.currentTime,.15);
+        if (musicWanted && !document.hidden) setSoundScene(activeId);
+        if (document.hidden) await audio.context.suspend().catch(() => {});
       } else {
-        soundEnabled=false;score.pause();audio.master.gain.setTargetAtTime(0,audio.context.currentTime,.08);
+        soundEnabled=false;stopMusic();
       }
       soundState();announce(soundEnabled ? 'Original music and effects enabled.' : 'Music muted.');
     } catch {
-      soundEnabled=false;score.pause();if(audio) audio.master.gain.setTargetAtTime(0,audio.context.currentTime,.08);soundState();
+      soundEnabled=false;stopMusic();soundState();
       announce('Music could not start in this browser. Tap Music to retry.');
     } finally { audioBusy=false;soundButton.classList.remove('music-loading'); }
   });
   volumeInput.addEventListener('input', () => {
     score.volume=volume();
-    if(audio && soundEnabled) audio.master.gain.setTargetAtTime(volume()*.15,audio.context.currentTime,.1);
+    if(audio && soundEnabled && musicWanted && !document.hidden) audio.master.gain.setTargetAtTime(volume()*.15,audio.context.currentTime,.1);
   });
   document.addEventListener('visibilitychange', async () => {
     if (document.hidden) { setPlaying(false); if (audio) await audio.context.suspend().catch(() => {}); }
@@ -346,15 +365,15 @@
       const frame=img.closest('.memory-frame');
       const ready=()=>frame?.classList.add('is-ready');
       img.addEventListener('load',ready,{once:true});
-      img.src = assetURL(img.dataset.src); img.removeAttribute('data-src');
-      if(img.complete && img.naturalWidth) ready();
       img.addEventListener('error', () => {
         if (img.dataset.retried) { img.classList.add('asset-error'); return; }
         img.dataset.retried = 'true';
         // Recover a missing responsive derivative using the locally bundled master.
         img.parentElement.querySelectorAll('source').forEach((source) => source.removeAttribute('srcset'));
         img.src = img.src;
-      }, { once: true });
+      });
+      img.src = assetURL(img.dataset.src); img.removeAttribute('data-src');
+      if(img.complete && img.naturalWidth) ready();
     });
     scene.classList.add('art-loaded');
   };
