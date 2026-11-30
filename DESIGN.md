@@ -1,3 +1,7 @@
+## Music enabled at each visit — 1 December 2026
+
+The organiser requests sound on by default. Every page load now begins with music preferred; a stored mute from an earlier visit no longer suppresses the initial playback attempt. Explicit mute still stops music and prevents gesture-based restarts for the current visit. The existing automatic attempt, trusted-tap fallback, pause cancellation and background-tab handling remain in place. Browser autoplay restrictions still apply; do not label blocked playback as audible. This supersedes the earlier cross-visit mute persistence decision.
+
 ## Protect authored language from automatic translation — 30 November 2026
 
 The mobile screenshot shows an externally translated header (“anniversary invitation”) and other rephrased English that is absent from authored copy. Declare `translate="no"`, the `notranslate` class and the Google no-translation metadata so browser translation does not replace the curated bilingual text. The built-in language switch remains the language authority. It explicitly restores the header to Annual Day Invitation / वार्षिक दिवस का निमंत्रण each time language is applied. Hindi Annual Day wording now uses वार्षिक दिवस throughout the translation dictionary and social titles. This supersedes earlier वार्षिकोत्सव header wording. Cache keys updated; both editions rebuilt. External translation tools that ignore these standard hints cannot be guaranteed.

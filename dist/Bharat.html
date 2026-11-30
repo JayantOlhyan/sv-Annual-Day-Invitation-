@@ -1542,7 +1542,7 @@ window.BharatCinema = {
   let audio = null, soundEnabled = false, needsGesture = false, lastDawnProgress = 0;
   let musicPreferred = true, resumeAfterDialog = false, resumeOnReturn = false;
   let scrollYieldTimer = 0;
-  try { musicPreferred = localStorage.getItem('bharat-music') !== 'off'; } catch {}
+  // Each visit starts with music preferred; an explicit mute lasts for this visit.
   let musicWanted = false, musicRequest = 0;
   const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
   const ramp = (v, start, end) => {
@@ -1873,7 +1873,7 @@ window.BharatCinema = {
   }
   function setMusicPreference(value) {
     musicPreferred = value;
-    try { localStorage.setItem('bharat-music',value ? 'on' : 'off'); } catch {}
+    // Keep the current reader's mute choice without carrying it into future visits.
   }
 
   function requestMusic(userGesture = false) {
