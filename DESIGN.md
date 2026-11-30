@@ -1,3 +1,9 @@
+## Screenshot-confirmed guest hierarchy — 30 November 2026
+
+The organiser's invitation screenshot supersedes earlier guest wording. Chief Guest: Mrs. Neelam Pahalwan, MLA Najafgarh. Distinguished Guests: Mr. B. P. Kunjan, DDE District SW B-II; Mrs. Ravinder Kaur, (DDE Zone-22). Guest of Honour: Dr. Kulwant Kaushik, OSD; Mrs. Ritu Devi, SPE. From: Principal, Vice Principal; Staff Members, SMC Members & Students. Preserve prefixes, initials, Roman numerals and designation abbreviations; Hindi translates the labels and transliterates names. No extra principal name or RSVP label is inserted into this block.
+
+Both invitation and event panel use the same hierarchy: prominent chief guest, three equally treated guest groups, then the hosts. Retain the existing ink/ivory/saffron design; the screenshot supplies the content hierarchy, not a floral redesign. Guest groups stack on phones. Header label is Annual Day Invitation / वार्षिकोत्सव का निमंत्रण, with wrapping to keep the language switch and event button accessible at 320px.
+
 ## Bilingual phone reading — 30 November 2026
 
 Theme supplied by organiser: **आज़ादी से विकसित भारत का सफर** (Azadi se Viksit Bharat ka Safar). Hindi is the fresh-visit default; a 44px language switch in the masthead selects English and persists the choice locally. Existing indigo #101f29, ivory #f1ead8, saffron #e8aa61, original illustration, score and playback controls remain canonical.

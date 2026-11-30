@@ -1,3 +1,7 @@
+## Screenshot guest correction and header — 30 November 2026
+
+Verified the supplied screenshot's prefixes, initials, designations and category order against both guest blocks. English and Hindi invitation/event blocks have matching text. At 320×568 the new Annual Day Invitation / वार्षिकोत्सव का निमंत्रण header wraps without horizontal overflow and retains the language and event buttons. The Hindi event panel also has no internal horizontal overflow. The screenshot supersedes older names/designations recorded below. All 23 checks and the portable build pass. No physical-device or production-deployment verification claimed.
+
 ## Bilingual mobile correction — 30 November 2026
 
 Inspected the supplied Netlify website and the original screenshot; matched the canonical local project. The animation hid narration before replacement captions appeared, and captions could remain unavailable while an image loaded. Phone reading now has an independent, persistent chapter summary. Desktop uses a summary during gaps; artwork animation and all ten scene durations remain unchanged (120 seconds).
