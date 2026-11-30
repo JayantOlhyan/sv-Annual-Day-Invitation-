@@ -138,6 +138,21 @@ window.BharatCinema = {
         camera?.update(id,progress);
         entries.get(id)?.tl.time(progress,true);
         updateClips(id,progress,guided);
+        const entry=entries.get(id);
+        const scene=entry?.scene || scenes.find(scene=>scene.id===id);
+        const fallback=scene?.querySelector('.reading-copy');
+        if(fallback && !matchMedia('(max-width:700px), (orientation:landscape) and (max-height:500px)').matches) {
+          const readable = [...scene.querySelectorAll('.chapter-intro,.spark-narrative,.visual-copy,.voices-copy,.broadside,.dawn-copy,.republic-document,.future-copy,.memory-frame figcaption')].some(node=>{
+            let alpha=1;
+            for(let el=node;el && el!==scene;el=el.parentElement){
+              const css=getComputedStyle(el);
+              if(css.display==='none'||css.visibility==='hidden') return false;
+              alpha*=Number(css.opacity);
+            }
+            return alpha>.65 && node.textContent.trim();
+          });
+          fallback.classList.toggle('is-needed',!readable);
+        }
       },
       setReduced(value) {
         if (value) pauseMedia();

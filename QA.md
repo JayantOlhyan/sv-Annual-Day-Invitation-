@@ -1,3 +1,16 @@
+## Bilingual mobile correction — 30 November 2026
+
+Inspected the supplied Netlify website and the original screenshot; matched the canonical local project. The animation hid narration before replacement captions appeared, and captions could remain unavailable while an image loaded. Phone reading now has an independent, persistent chapter summary. Desktop uses a summary during gaps; artwork animation and all ten scene durations remain unchanged (120 seconds).
+
+Browser checks on the local server:
+- 390×844 portrait: Hindi default, header language switch, opening, chapter summaries and controls.
+- 320×568 portrait: all eight summaries measured at 146–203px tall (1857/1942 177px), with no internal clipping or horizontal page overflow. Event dialog scrolls and retains its close control. English and Hindi toggled both directions. Reduced motion shows the complete original chapter text in flowing sections, with automatic playback disabled.
+- 844×390 landscape: all eight summaries fit at 102px height; reading stays above the 56px control dock. No horizontal overflow.
+- 1280×800 desktop: the 1947 entry displays fallback narration while the original dawn copy is hidden. No failed artwork or console errors observed.
+- Playback labels now render through the translation function, including Play/Pause/Resume and sound states. The selected language persists across reloads. Theme, all supplied named guests and principal appear in the invitation and event panel in both languages. Existing organiser-provided MLA identity retained.
+
+`npm run check`: 23 tests pass, script syntax checks pass, asset references and anchors resolve. `npm run build`: portable edition regenerated with language and reading assets. No production deployment performed. Physical iOS/Android devices, screen-reader speech output, the full soundtrack and constrained-network performance have not been measured in this pass.
+
 # Cinematic scored edition — verification
 
 ## Release 4.6.0

@@ -1,3 +1,15 @@
+## Bilingual phone reading — 30 November 2026
+
+Theme supplied by organiser: **आज़ादी से विकसित भारत का सफर** (Azadi se Viksit Bharat ka Safar). Hindi is the fresh-visit default; a 44px language switch in the masthead selects English and persists the choice locally. Existing indigo #101f29, ivory #f1ead8, saffron #e8aa61, original illustration, score and playback controls remain canonical.
+
+The principal readability failure was narrative fade timing coupled to image/caption entrances. `reading.css` provides a stable, selectable chapter heading and summary above the art on phones, independent of loading, fades and scrolling. Original cinematic text remains available on desktop and in reduced-motion reading; a fallback summary covers desktop animation gaps. The eight summaries retain the historical milestones, including the grief of Partition. At 320px, text is 16px with 1.6 line height; headings start at 24px. Wide short screens use a left reading column, leaving the right illustration visible. Reading containers have bounded overflow only for unusually short viewports or enlarged text. No empty placeholder text blocks are added.
+
+Hindi uses the device's Devanagari family (Kohinoor Devanagari, Nirmala UI, Mangal, sans-serif); do not use Latin display fonts with missing Hindi glyphs. English retains existing local font assets. No translation service, new dependency or font network request. Ivory on ink has approximately 14:1 contrast; the reading scrim is nearly opaque ink. Event lists stack their labels above values on phones. Maintain 44px controls and safe areas.
+
+Chief guests supplied: Budheshwar Prasad Kunjan (DDE, District), Ravinder Kaur (DDE, Zone), and local MLA. Existing organiser-supplied MLA name Neelam Krishan Pahalwan is retained. Principal: Pooja Gupta. Existing date and campus remain; programme times are not invented. `dist/language.js` owns translations and `BharatLanguage.t` handles changing playback labels. Build includes both new assets in the portable edition.
+
+Validation: see QA.md for current viewport evidence. No deployment or physical-device claim is implied.
+
 # Bharat — a story still being written
 
 ## Playback defaults and compact reading — 29 November 2026

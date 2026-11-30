@@ -24,14 +24,14 @@ def inline_css(css):
         path=next((x for x in match.groups() if x),'')
         return match[0] if path.startswith('data:') else 'url("'+data_url(path)+'")'
     return re.sub(r'''url\((?:'([^']*)'|"([^"]*)"|([^)]*))\)''',replace,css)
-for name in ['styles.css','mobile.css','cinema.css','stagecraft.css','scene-camera.css','landscape.css','comfort.css']:
+for name in ['styles.css','mobile.css','cinema.css','stagecraft.css','scene-camera.css','landscape.css','comfort.css','reading.css']:
     html=html.replace(f'<link rel="stylesheet" href="{name}">','<style>'+inline_css((root/name).read_text())+'</style>')
-for name in ['vendor/gsap.min.js','timeline.js','stagecraft.js','scene-camera.js','cinema.js','story.js']: html=html.replace(f'<script src="{name}" defer></script>','')
+for name in ['vendor/gsap.min.js','timeline.js','stagecraft.js','scene-camera.js','cinema.js','language.js','story.js']: html=html.replace(f'<script src="{name}" defer></script>','')
 html=re.sub(r'(?<=\s)(src|srcset)="(assets/[^"]+)"',lambda m:m[1]+'="'+data_url(mobile_path(m[2]))+'"',html)
 html=html.replace('href="assets/sun.svg"','href="'+data_url('assets/sun.svg')+'"')
 html=re.sub(r' style="--fallback-art:url\(assets/[^)]+\)"','',html)
 html=html.replace('</head>',registry+'</head>')
-html=html.replace('</body>',''.join('<script>'+(root/name).read_text()+'</script>' for name in ['vendor/gsap.min.js','timeline.js','stagecraft.js','scene-camera.js','cinema.js','story.js'])+'</body>')
+html=html.replace('</body>',''.join('<script>'+(root/name).read_text()+'</script>' for name in ['vendor/gsap.min.js','timeline.js','stagecraft.js','scene-camera.js','cinema.js','language.js','story.js'])+'</body>')
 licences='\n\n'.join((root/'assets'/name).read_text() for name in ['OFL-cormorant.txt','OFL-dmsans.txt','OFL-archivo.txt','OFL-caveat.txt'])
 html+='\n<!-- Font licences:\n'+licences.replace('--','—')+'\n-->\n'
 (root/'Bharat.html').write_text(html)

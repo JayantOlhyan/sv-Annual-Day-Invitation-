@@ -25,7 +25,7 @@ window.BharatStagecraft = {
         title.setAttribute('aria-label','Bharat');
         title.innerHTML='<span class="title-ink" aria-hidden="true">BHARAT<span class="title-period">.</span></span>';
         const time=document.createElement('div');time.className='opening-chronology';time.setAttribute('aria-hidden','true');
-        time.innerHTML='<span>1857</span><i><b></b></i><span>Today</span>';stage.append(time);
+        time.innerHTML='<span>1857</span><i><b></b></i><span data-scenic-text="Today">Today</span>';stage.append(time);
       }
       if(scene.id==='threads') object=wrap('<g stroke="currentColor"><circle cx="740" cy="600" r="200"/><circle cx="740" cy="600" r="194" opacity=".4"/><path d="M740 388v424M528 600h424M590 450l300 300M590 750l300-300M660 412l160 376M552 520l376 160M552 680l376-160M660 788l160-376"/><path d="M740 600C420 597 580 905 160 824S210 405 10 430" stroke-width="1.8"/></g>','cotton-filament');
       if(scene.id==='voices') object=wrap('<g stroke="currentColor"><path d="M-50 715Q70 677 180 712T410 710T660 712T1040 695M-50 734Q70 696 180 731T410 729T660 731T1040 714M-50 759Q70 721 180 756T410 754T660 756T1040 739M-50 790Q70 752 180 787T410 785T660 787T1040 770"/><path d="M80 746l38-5m210 35 52-1m280-30 31 4m115-37 27-1" stroke-width="3"/></g>','salt-tides');

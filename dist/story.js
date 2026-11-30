@@ -3,6 +3,7 @@
   'use strict';
   const $ = (selector) => document.querySelector(selector);
   const root = document.documentElement;
+  const t = value => window.BharatLanguage?.t(value) || value;
   const scenes = [...document.querySelectorAll('main > section')];
   const stages = scenes.filter((scene) => scene.querySelector('.scene-stage'));
   const dialogs = [...document.querySelectorAll('dialog')];
@@ -38,7 +39,7 @@
   let noticeTimer;
   const announce = (text) => {
     const node = $('#announcement');
-    node.textContent = text;
+    node.textContent = t(text);
     node.classList.toggle('visible-notice', /unavailable|could not|has ended|have reached|Tap Sound|does not support/.test(text));
     clearTimeout(noticeTimer);
     noticeTimer = setTimeout(() => node.classList.remove('visible-notice'), 6000);
@@ -132,7 +133,7 @@
 
   function updateWatchButton() {
     const label = playing ? (soundEnabled ? 'Pause film' : 'Enable music') : (hasPlayed ? 'Resume film' : 'Play film');
-    watchButton.innerHTML = `${label} <span>${timeline.at(-1).to / 60} min</span>`;
+    watchButton.innerHTML = `${t(label)} <span>${t(`${timeline.at(-1).to / 60} min`)}</span>`;
   }
 
   function setPlaying(value, reason = '', keepMusic = false) {
@@ -150,7 +151,7 @@
     }
     autoButton.setAttribute('aria-pressed', String(playing));
     updateWatchButton();
-    autoButton.querySelector('span').textContent = playing ? 'Pause' : hasPlayed ? 'Resume' : 'Play';
+    autoButton.querySelector('span').textContent = t(playing ? 'Pause' : hasPlayed ? 'Resume' : 'Play');
     autoButton.querySelector('svg').innerHTML = playing ? '<path d="M7 4v12M13 4v12" fill="none" stroke-width="2"/>' : '<path d="m7 4 9 6-9 6z"/>';
     if (playing) {
       hasPlayed = true; previousTime = null; filmTime = BharatTimeline.timeAt(timeline,scrollY);
@@ -212,7 +213,7 @@
     motionInput.checked = reduced;
     autoButton.disabled = reduced;
     watchButton.disabled = reduced;
-    autoButton.title = reduced ? 'Auto-scroll is disabled while reduced motion is enabled' : 'Play or pause automatic scrolling';
+    autoButton.title = t(reduced ? 'Auto-scroll is disabled while reduced motion is enabled' : 'Play or pause automatic scrolling');
     if (reduced && (playing || scrollYieldTimer)) setPlaying(false);
     // Remove inline animation state so switching modes never strands faded text.
     stages.forEach((scene) => scene.querySelectorAll('[style]').forEach((node) => ['transform','opacity','filter','stroke-dashoffset','--base-alpha','--cinema-alpha','--march-drift'].forEach((property) => node.style.removeProperty(property))));
@@ -266,7 +267,7 @@
     } catch { announce('Fullscreen is unavailable in this browser or view. You can continue reading normally.'); }
   });
   document.addEventListener('fullscreenchange', () => {
-    const label = document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen';
+    const label = t(document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen');
     fullscreenButton.setAttribute('aria-label',label); fullscreenButton.title = label; measure();
   });
 
@@ -353,8 +354,8 @@
   function soundState() {
     updateWatchButton();
     soundButton.setAttribute('aria-pressed',String(soundEnabled));
-    soundButton.querySelector('span').textContent = soundEnabled ? 'Music on' : musicPreferred ? 'Tap sound' : 'Music off';
-    soundButton.setAttribute('aria-label',soundEnabled ? 'Mute music' : 'Enable music');
+    soundButton.querySelector('span').textContent = t(soundEnabled ? 'Music on' : musicPreferred ? 'Tap sound' : 'Music off');
+    soundButton.setAttribute('aria-label',t(soundEnabled ? 'Mute music' : 'Enable music'));
     soundButton.querySelector('svg').innerHTML=soundEnabled ? '<path d="m9 4-4 4H2v4h3l4 4zM13 7q4 3 0 6M15 4q7 6 0 12"/>' : '<path d="m9 4-4 4H2v4h3l4 4zM13 7l5 6m0-6-5 6"/>';
   }
   function setMusicPreference(value) {
@@ -485,6 +486,8 @@
       else setPlaying(true);
     }
   }
+  addEventListener('bharat-languagechange', () => { updateWatchButton(); measure(); });
+  window.BharatLanguage?.apply();
   document.fonts.ready.then(measure);
   addEventListener('load', measure, { once: true });
 })();
