@@ -1,3 +1,7 @@
+## Shared-link poster — 30 November 2026
+
+Use the organiser-supplied Bharat Annual Day Paper-Cut Poster as the social link preview. `dist/assets/annual-day-share-poster.jpg` is a JPEG conversion of the complete 1024×1536 supplied PNG, with no crop or compositional edits. The poster explicitly supplies 5 December 2026 at 10:00 AM. Static Open Graph and Twitter card tags reference its absolute public Netlify URL, so previews do not depend on JavaScript. Platforms control the preview crop and may cache earlier cards.
+
 ## Screenshot-confirmed guest hierarchy — 30 November 2026
 
 The organiser's invitation screenshot supersedes earlier guest wording. Chief Guest: Mrs. Neelam Pahalwan, MLA Najafgarh. Distinguished Guests: Mr. B. P. Kunjan, DDE District SW B-II; Mrs. Ravinder Kaur, (DDE Zone-22). Guest of Honour: Dr. Kulwant Kaushik, OSD; Mrs. Ritu Devi, SPE. From: Principal, Vice Principal; Staff Members, SMC Members & Students. Preserve prefixes, initials, Roman numerals and designation abbreviations; Hindi translates the labels and transliterates names. No extra principal name or RSVP label is inserted into this block.
