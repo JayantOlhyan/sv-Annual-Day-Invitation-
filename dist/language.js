@@ -4,7 +4,7 @@
   "Bharat — A story still being written": "भारत — आज़ादी से विकसित भारत का सफर",
   "Skip to invitation": "निमंत्रण पर जाएँ",
   "Bharat": "भारत",
-  "An Annual Day experience": "वार्षिकोत्सव",
+  "An Annual Day experience": "वार्षिक दिवस",
   "5 December · 10 a.m.": "5 दिसंबर · सुबह 10 बजे",
   "Event details": "कार्यक्रम",
   "Azadi se Viksit Bharat ka Safar": "आज़ादी से विकसित भारत का सफर",
@@ -96,7 +96,7 @@
   "The next chapter": "अगला अध्याय",
   "takes the stage.": "मंच पर आता है।",
   "Azadi se Viksit Bharat ka Safar. Join us in Dichaon Kalan as our students bring the journey from freedom to a developed India to the stage.": "आज़ादी से विकसित भारत का सफर। दिचाऊँ कलाँ में हमारे विद्यार्थियों के साथ इस यात्रा की मंचीय प्रस्तुति में शामिल हों।",
-  "Annual Day celebration": "वार्षिकोत्सव समारोह",
+  "Annual Day celebration": "वार्षिक दिवस समारोह",
   "Government Co-ed Sarvodaya Vidyalaya, Dichaon Kalan": "राजकीय सह-शिक्षा सर्वोदय विद्यालय, दिचाऊँ कलाँ",
   "School campus · Dichaon Kalan, New Delhi": "विद्यालय परिसर · दिचाऊँ कलाँ, नई दिल्ली",
   "View invitation details": "निमंत्रण देखें",
@@ -115,10 +115,10 @@
   "Resume film": "फ़िल्म जारी रखें",
   "Chapters": "अध्याय",
   "1857—present": "1857—वर्तमान",
-  "Annual Day / 5 December": "वार्षिकोत्सव / 5 दिसंबर",
+  "Annual Day / 5 December": "वार्षिक दिवस / 5 दिसंबर",
   "One school.": "एक विद्यालय।",
   "A shared story.": "एक साझा कहानी।",
-  "Join us for our Annual Day: Azadi se Viksit Bharat ka Safar — a journey from freedom to a developed India.": "हमारे वार्षिकोत्सव में पधारें: आज़ादी से विकसित भारत का सफर — स्वतंत्रता से विकसित भारत तक की यात्रा।",
+  "Join us for our Annual Day: Azadi se Viksit Bharat ka Safar — a journey from freedom to a developed India.": "हमारे वार्षिक दिवस में पधारें: आज़ादी से विकसित भारत का सफर — स्वतंत्रता से विकसित भारत तक की यात्रा।",
   "School": "विद्यालय",
   "When": "कब",
   "Where": "कहाँ",
@@ -146,7 +146,7 @@
   "The present": "वर्तमान",
   "The freedom to imagine": "कल्पना की स्वतंत्रता",
   "Epilogue": "उपसंहार",
-  "The Annual Day": "वार्षिकोत्सव",
+  "The Annual Day": "वार्षिक दिवस",
   "Your next chapter": "आपका अगला अध्याय",
   "Two-minute guided film. Pause anytime to read at your own pace.": "दो मिनट की फ़िल्म। अपनी गति से पढ़ने के लिए कभी भी रोकें।",
   "Original score: A Story Still Being Written. Flute-like melody, strings, plucked tones and percussion; no sampled songs or archive recordings.": "मौलिक संगीत: एक अधूरी कहानी। बाँसुरी जैसी धुन, तार वाद्य और ताल; किसी गीत या ऐतिहासिक रिकॉर्डिंग का नमूना नहीं।",
@@ -192,8 +192,8 @@
   "Fullscreen is unavailable in this browser or view. You can continue reading normally.": "इस ब्राउज़र में पूर्ण स्क्रीन उपलब्ध नहीं है। आप सामान्य रूप से पढ़ सकते हैं।",
   "Music could not start. Tap sound to retry.": "संगीत शुरू नहीं हुआ। फिर प्रयास करने के लिए संगीत बटन दबाएँ।",
   "Music muted.": "संगीत बंद है।",
-  "Annual Day Invitation": "वार्षिकोत्सव का निमंत्रण",
-  "Annual Day Invitation, return to opening": "वार्षिकोत्सव का निमंत्रण, शुरुआत पर लौटें",
+  "Annual Day Invitation": "वार्षिक दिवस का निमंत्रण",
+  "Annual Day Invitation, return to opening": "वार्षिक दिवस का निमंत्रण, शुरुआत पर लौटें",
   "Guests and hosts": "अतिथि एवं आमंत्रणकर्ता",
   "Chief Guest": "मुख्य अतिथि",
   "Mrs. Neelam Pahalwan": "श्रीमती नीलम पहलवान",
@@ -217,6 +217,7 @@
  const translate = value => language === 'hi' ? (hi[value] || value) : value;
  function apply() {
   document.documentElement.lang = language;
+  document.documentElement.setAttribute('translate','no');
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   let node;
   while(node=walker.nextNode()) {
@@ -234,6 +235,9 @@
    }
   });
   document.querySelectorAll('[data-scenic-text]').forEach(node=>{node.textContent=translate(node.dataset.scenicText)});
+  const wordmark=document.querySelector('.wordmark');
+  wordmark.querySelector('span').textContent=translate('Annual Day Invitation');
+  wordmark.setAttribute('aria-label',translate('Annual Day Invitation, return to opening'));
   document.title=translate('Bharat — A story still being written');
   const toggle=document.getElementById('language-toggle');
   toggle.textContent=language==='hi'?'English':'हिन्दी';

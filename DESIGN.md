@@ -1,3 +1,7 @@
+## Protect authored language from automatic translation — 30 November 2026
+
+The mobile screenshot shows an externally translated header (“anniversary invitation”) and other rephrased English that is absent from authored copy. Declare `translate="no"`, the `notranslate` class and the Google no-translation metadata so browser translation does not replace the curated bilingual text. The built-in language switch remains the language authority. It explicitly restores the header to Annual Day Invitation / वार्षिक दिवस का निमंत्रण each time language is applied. Hindi Annual Day wording now uses वार्षिक दिवस throughout the translation dictionary and social titles. This supersedes earlier वार्षिकोत्सव header wording. Cache keys updated; both editions rebuilt. External translation tools that ignore these standard hints cannot be guaranteed.
+
 ## Shared-link poster — 30 November 2026
 
 Use the organiser-supplied Bharat Annual Day Paper-Cut Poster as the social link preview. `dist/assets/annual-day-share-poster.jpg` is a JPEG conversion of the complete 1024×1536 supplied PNG, with no crop or compositional edits. The poster explicitly supplies 5 December 2026 at 10:00 AM. Static Open Graph and Twitter card tags reference its absolute public Netlify URL, so previews do not depend on JavaScript. Platforms control the preview crop and may cache earlier cards.
