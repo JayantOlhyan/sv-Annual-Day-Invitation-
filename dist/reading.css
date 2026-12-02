@@ -104,3 +104,18 @@ html[lang=hi] .broadside h2>span:nth-child(2){font-family:var(--serif);font-styl
  .masthead .wordmark span{font-size:14px}
  .mobile-edition .masthead .details-link{padding-inline:8px}
 }
+
+/* A quiet maker credit below the invitation, away from story controls. */
+.design-credit{margin:28px 0 0;padding-top:16px;border-top:1px solid #9db6b644;font:400 12px/1.6 var(--sans);text-align:center;color:inherit}
+.design-credit>span:first-child{opacity:.72}
+.design-credit-brand{letter-spacing:.025em;font-weight:500}
+a.design-credit-brand{display:inline-flex;align-items:center;min-height:44px;margin-left:4px;text-decoration:underline;text-underline-offset:4px;color:inherit}
+a.design-credit-brand:hover{color:var(--saffron)}
+.invitation a.design-credit-brand:hover{color:var(--carmine)}
+
+.design-credit{display:flex;flex-direction:column;align-items:center;gap:4px}
+.design-credit a.design-credit-brand{gap:8px;justify-content:center;min-height:44px;max-width:100%;margin:0;padding:4px;text-decoration:none;border-radius:4px}
+.design-credit .jm-credit-symbol{display:block;width:32px;height:32px;flex-shrink:0}
+.design-credit .jm-credit-wordmark{display:block;width:180px;height:36px;max-width:calc(100% - 40px);object-fit:contain}
+.design-credit a.design-credit-brand:hover{opacity:.8}
+.design-credit a.design-credit-brand:focus-visible{outline:2px solid currentColor;outline-offset:4px}

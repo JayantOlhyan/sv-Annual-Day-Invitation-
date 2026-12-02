@@ -1,6 +1,8 @@
 /* Authored bilingual copy; no remote translation service or HTML injection. */
 (() => {
  const hi = {
+  "Visit JAYANT Moments": "JAYANT Moments की वेबसाइट देखें",
+  "Designed by": "डिज़ाइन:",
   "Bharat — A story still being written": "भारत — आज़ादी से विकसित भारत का सफर",
   "Skip to invitation": "निमंत्रण पर जाएँ",
   "Bharat": "भारत",

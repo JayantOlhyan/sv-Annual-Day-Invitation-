@@ -1,3 +1,7 @@
+## Linked JAYANT Moments credit — 2 December 2026
+
+The invitation and event dialog contain the organiser's exact http://jayant-moments.in/ URL, using original local brand-kit JM and wordmark SVGs (plum on paper, white on ink). At 320×568 the 44px footer link stays above the controls, with no horizontal overflow. Both variants load in their visible contexts. Brand typography is outlined in the supplied SVG. Live brand-site verification was unavailable: web extraction failed and browser navigation returned ERR_BLOCKED_BY_CLIENT. No claim of matching a newly inspected live-site revision or verified destination availability is made. All 23 checks and the portable build pass.
+
 ## Screenshot guest correction and header — 30 November 2026
 
 Verified the supplied screenshot's prefixes, initials, designations and category order against both guest blocks. English and Hindi invitation/event blocks have matching text. At 320×568 the new Annual Day Invitation / वार्षिकोत्सव का निमंत्रण header wraps without horizontal overflow and retains the language and event buttons. The Hindi event panel also has no internal horizontal overflow. The screenshot supersedes older names/designations recorded below. All 23 checks and the portable build pass. No physical-device or production-deployment verification claimed.
